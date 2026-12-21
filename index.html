@@ -129,26 +129,46 @@
   .lb-row.r1 .rank .num { background-image: none; -webkit-background-clip: border-box; background-clip: border-box; color: #1A0735; -webkit-text-fill-color: #1A0735; filter: none; }
   .lb-row.r2 .rank .num { background-image: none; -webkit-background-clip: border-box; background-clip: border-box; color: #140A33; -webkit-text-fill-color: #140A33; filter: none; }
   .lb-row.r3 .rank .num { background-image: none; -webkit-background-clip: border-box; background-clip: border-box; color: #07112E; -webkit-text-fill-color: #07112E; filter: none; }
-  /* Podium badge shimmer: biggest + fastest + glow pulse on #1, softer on #2, faintest on #3 */
-  .lb-row.r1 .rank, .lb-row.r2 .rank, .lb-row.r3 .rank { position: relative; overflow: hidden; }
+  /* Podium badge sparkles: #1 biggest + 3 sparkles, #2 medium + 2, #3 smallest + 1 */
+  .lb-row.r1 .rank, .lb-row.r2 .rank, .lb-row.r3 .rank { position: relative; }
   .lb-row.r1 .rank .num, .lb-row.r2 .rank .num, .lb-row.r3 .rank .num { position: relative; z-index: 1; }
-  .lb-row.r1 .rank::before, .lb-row.r2 .rank::before, .lb-row.r3 .rank::before {
-    content: ''; position: absolute; top: -45%; bottom: -45%; left: -150%; width: 60%; pointer-events: none;
-    transform: skewX(-22deg);
-    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.85) 50%, rgba(255,255,255,0) 100%);
-    animation: badge-shimmer 4.6s ease-in-out infinite;
+  .lb-row.r1 .rank::before,
+  .lb-row.r1 .rank::after,
+  .lb-row.r2 .rank::before,
+  .lb-row.r2 .rank::after,
+  .lb-row.r3 .rank::before,
+  .lb-row.r1 .rank .num::before {
+    content: ''; position: absolute; pointer-events: none; z-index: 2;
+    width: 14px; height: 14px; top: -6px; right: -5px;
+    clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+    background: linear-gradient(135deg, #fff 0%, #FFB3EC 45%, #FF4FD8 100%);
+    filter: drop-shadow(0 0 4px rgba(255, 92, 220, 0.95));
+    animation: badge-sparkle 1.7s ease-in-out infinite;
   }
-  .lb-row.r1 .rank::before { width: 78%; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.92) 38%, #fff 50%, rgba(255,255,255,0.92) 62%, rgba(255,255,255,0) 100%); animation: badge-shimmer 2.2s ease-in-out infinite; }
-  .lb-row.r2 .rank::before { width: 56%; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.72) 50%, rgba(255,255,255,0) 100%); animation: badge-shimmer 3.4s ease-in-out 0.35s infinite; }
-  .lb-row.r3 .rank::before { width: 40%; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.46) 50%, rgba(255,255,255,0) 100%); animation: badge-shimmer 4.8s ease-in-out 0.7s infinite; }
-  .lb-row.r1 .rank { animation: badge-glow-1 2.2s ease-in-out infinite; }
-  @keyframes badge-shimmer {
-    0% { left: -150%; }
-    45%, 100% { left: 150%; }
+  .lb-row.r1 .rank::after, .lb-row.r2 .rank::after {
+    top: auto; right: auto; bottom: -5px; left: -5px; width: 11px; height: 11px;
+    animation-delay: -0.75s;
   }
-  @keyframes badge-glow-1 {
-    0%, 100% { box-shadow: 0 0 18px rgba(255, 47, 203, 0.70); }
-    50% { box-shadow: 0 0 28px rgba(255, 47, 203, 0.95), 0 0 12px rgba(255, 255, 255, 0.45); }
+  .lb-row.r1 .rank .num::before {
+    top: -10px; right: auto; left: -13px; width: 8px; height: 8px;
+    animation-delay: -1.25s;
+  }
+  .lb-row.r2 .rank::before, .lb-row.r2 .rank::after {
+    background: linear-gradient(135deg, #fff 0%, #DDD0FF 50%, #B388FF 100%);
+    filter: drop-shadow(0 0 3px rgba(179, 136, 255, 0.9));
+    animation-duration: 2.6s;
+  }
+  .lb-row.r2 .rank::before { width: 10px; height: 10px; top: -5px; right: -4px; }
+  .lb-row.r2 .rank::after { width: 7px; height: 7px; bottom: -4px; left: -4px; }
+  .lb-row.r3 .rank::before {
+    width: 7px; height: 7px; top: -4px; right: -3px;
+    background: linear-gradient(135deg, #fff 0%, #C2F6FF 50%, #66EAFF 100%);
+    filter: drop-shadow(0 0 2px rgba(102, 234, 255, 0.85));
+    animation-duration: 3.8s; animation-delay: -1.5s;
+  }
+  @keyframes badge-sparkle {
+    0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1) rotate(90deg); }
   }
   .lb-row .who { flex: 1 1 auto; min-width: 0; }
   .lb-row .name-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
