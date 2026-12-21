@@ -89,6 +89,11 @@
     filter: drop-shadow(0 1px 1px rgba(4, 8, 26, 0.90));
   }
   .card h2 .horde { height: 18px; width: auto; flex: 0 0 auto; display: block; filter: drop-shadow(0 1px 1px rgba(4, 8, 26, 0.90)); }
+  .card h2 .rose-ico { width: 20px; height: 20px; flex: 0 0 auto; display: block; color: #FF5CDC; filter: drop-shadow(0 0 6px rgba(255, 79, 216, 0.55)); }
+  .kicker .rose-ico { width: 15px; height: 15px; display: inline-block; vertical-align: -2px; margin-right: 6px; color: #FF5CDC; filter: drop-shadow(0 0 5px rgba(255, 79, 216, 0.65)); }
+  .rose-inline { width: 1.05em; height: 1.05em; display: inline-block; vertical-align: -0.16em; margin: 0 2px; color: #FF5CDC; filter: drop-shadow(0 0 5px rgba(255, 79, 216, 0.55)); }
+  .royal-tag .tag-rose { width: 12px; height: 12px; display: block; flex: 0 0 auto; color: #FF8FF8; }
+  .lb-row .rose-ico { width: 27px; height: 27px; display: block; filter: drop-shadow(0 0 6px currentColor); }
   .card h2 small { margin-left: auto; font-weight: 700; font-size: 12px; letter-spacing: 1.4px; color: #66EAFF; -webkit-text-fill-color: #66EAFF; text-transform: none; }
 
   /* leaderboard */
@@ -122,13 +127,14 @@
     filter: drop-shadow(0 1px 1px rgba(4, 8, 26, 0.90));
   }
   /* Podium medals stay bright circles */
+  /* Royal Roses podium badges: glowing rose icons — 1st magenta, 2nd purple, 3rd cyan */
   .lb-row.r1 .rank, .lb-row.r2 .rank, .lb-row.r3 .rank { border-radius: 50%; border-color: transparent; }
-  .lb-row.r1 .rank { background: linear-gradient(135deg, #FF66E0 0%, #FF2FCB 52%, #B0008F 100%); box-shadow: 0 0 18px rgba(255, 47, 203, 0.70); }
-  .lb-row.r2 .rank { background: linear-gradient(135deg, #C9A6FF 0%, #9146FF 45%, #5B1FD6 100%); box-shadow: 0 0 16px rgba(124, 60, 255, 0.65); }
-  .lb-row.r3 .rank { background: linear-gradient(135deg, #66F2FF 0%, #00D4FF 45%, #0077FF 100%); box-shadow: 0 0 16px rgba(0, 229, 255, 0.65); }
-  .lb-row.r1 .rank .num { background-image: none; -webkit-background-clip: border-box; background-clip: border-box; color: #1A0735; -webkit-text-fill-color: #1A0735; filter: none; }
-  .lb-row.r2 .rank .num { background-image: none; -webkit-background-clip: border-box; background-clip: border-box; color: #140A33; -webkit-text-fill-color: #140A33; filter: none; }
-  .lb-row.r3 .rank .num { background-image: none; -webkit-background-clip: border-box; background-clip: border-box; color: #07112E; -webkit-text-fill-color: #07112E; filter: none; }
+  .lb-row.r1 .rank { background: radial-gradient(circle at 50% 38%, rgba(255, 92, 220, 0.30) 0%, rgba(12, 8, 34, 0.95) 72%); box-shadow: 0 0 18px rgba(255, 47, 203, 0.75), inset 0 0 0 1.5px rgba(255, 92, 220, 0.85); }
+  .lb-row.r2 .rank { background: radial-gradient(circle at 50% 38%, rgba(179, 136, 255, 0.30) 0%, rgba(10, 10, 40, 0.95) 72%); box-shadow: 0 0 16px rgba(124, 60, 255, 0.7), inset 0 0 0 1.5px rgba(179, 136, 255, 0.85); }
+  .lb-row.r3 .rank { background: radial-gradient(circle at 50% 38%, rgba(102, 234, 255, 0.28) 0%, rgba(6, 14, 38, 0.95) 72%); box-shadow: 0 0 16px rgba(0, 229, 255, 0.7), inset 0 0 0 1.5px rgba(102, 234, 255, 0.85); }
+  .lb-row.r1 .rank .num { background-image: none; -webkit-background-clip: border-box; background-clip: border-box; color: #FF5CDC; -webkit-text-fill-color: #FF5CDC; filter: none; }
+  .lb-row.r2 .rank .num { background-image: none; -webkit-background-clip: border-box; background-clip: border-box; color: #B388FF; -webkit-text-fill-color: #B388FF; filter: none; }
+  .lb-row.r3 .rank .num { background-image: none; -webkit-background-clip: border-box; background-clip: border-box; color: #66EAFF; -webkit-text-fill-color: #66EAFF; filter: none; }
   /* Podium badge sparkles: #1 biggest + 4 sparkles + hot glow, #2 medium + 3, #3 subtle + 2 */
   .lb-row.r1 .rank, .lb-row.r2 .rank, .lb-row.r3 .rank { position: relative; }
   .lb-row.r1 .rank .num, .lb-row.r2 .rank .num, .lb-row.r3 .rank .num { position: relative; z-index: 1; }
@@ -182,12 +188,12 @@
     50% { opacity: 1; transform: scale(1.3) rotate(110deg); }
   }
   @keyframes badge-glow-1 {
-    0%, 100% { box-shadow: 0 0 18px rgba(255, 47, 203, 0.70); }
-    50% { box-shadow: 0 0 34px rgba(255, 79, 216, 1), 0 0 16px rgba(255, 255, 255, 0.55), 0 0 8px #fff; }
+    0%, 100% { box-shadow: 0 0 18px rgba(255, 47, 203, 0.75), inset 0 0 0 1.5px rgba(255, 92, 220, 0.85); }
+    50% { box-shadow: 0 0 34px rgba(255, 79, 216, 1), 0 0 16px rgba(255, 255, 255, 0.55), inset 0 0 0 1.5px rgba(255, 190, 245, 0.95); }
   }
   @keyframes badge-glow-2 {
-    0%, 100% { box-shadow: 0 0 16px rgba(124, 60, 255, 0.65); }
-    50% { box-shadow: 0 0 24px rgba(179, 136, 255, 0.9), 0 0 8px rgba(255, 255, 255, 0.35); }
+    0%, 100% { box-shadow: 0 0 16px rgba(124, 60, 255, 0.7), inset 0 0 0 1.5px rgba(179, 136, 255, 0.85); }
+    50% { box-shadow: 0 0 24px rgba(179, 136, 255, 0.9), 0 0 8px rgba(255, 255, 255, 0.35), inset 0 0 0 1.5px rgba(225, 210, 255, 0.95); }
   }
   .lb-row .who { flex: 1 1 auto; min-width: 0; }
   .lb-row .name-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -325,7 +331,7 @@
 <body>
 <main class="shell">
   <header>
-    <div class="kicker">A TamiRoseTalks hummingbird game</div>
+    <div class="kicker"><svg class="rose-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></svg> A TamiRoseTalks hummingbird game</div>
     <h1>Royal Rose Garden</h1>
     <p class="tag">The hummingbirds are counting every sip. <b>Sub, gift, streak, tip, cheer, raid</b> — everything fills the nest.</p>
     <p class="lore"><img class="horde-inline" src="horde-icon.png" alt=""> By decree of the elements, <b>Thrall</b> (Azerothian Jesus) and the Banshee Queen <b>Sylvanas</b>, every drop of Nectar strengthens the Horde of <b>Azeroth</b> — and the shaman life. <b>For the Horde!</b> <img class="horde-inline" src="horde-icon.png" alt=""></p>
@@ -334,20 +340,20 @@
   <div class="grid">
     <div>
       <section class="card">
-        <h2><img class="horde" src="horde-icon.png" alt="">Royal Roses<small id="updated"></small></h2>
+        <h2><svg class="rose-ico horde" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></svg>Royal Roses<small id="updated"></small></h2>
         <div id="leaderboard"><div class="empty">Loading the nest…</div></div>
-        <div class="royal-note"><img class="horde-inline" src="horde-icon.png" alt=""> Top 3 become the <b>Royal Roses</b> - automatic VIP in chat, a crown badge on their messages &amp; a spot in the royal court. Long live the Hive!</div>
+        <div class="royal-note"><svg class="rose-ico rose-inline" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></svg> Top 3 become the <b>Royal Roses</b> - automatic VIP in chat, a rose badge on their messages &amp; a spot in the royal court. Long live the Hive!</div>
       </section>
 
       <section class="card feed">
-        <h2><img class="horde" src="horde-icon.png" alt="">Recent Sips</h2>
+        <h2><svg class="rose-ico horde" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></svg>Recent Sips</h2>
         <div id="recent"><div class="empty">No nectar poured yet — be the first hummingbird!</div></div>
       </section>
     </div>
 
     <div>
       <section class="card">
-        <h2><img class="horde" src="horde-icon.png" alt="">Check your Nectar</h2>
+        <h2><svg class="rose-ico horde" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></svg>Check your Nectar</h2>
         <div class="checker">
           <input id="who" type="text" maxlength="40" placeholder="Twitch name…" autocomplete="off" spellcheck="false">
           <button id="check-btn" type="button">Check</button>
@@ -356,7 +362,7 @@
       </section>
 
       <section class="card" style="margin-top:22px">
-        <h2><img class="horde" src="horde-icon.png" alt="">How to earn Nectar</h2>
+        <h2><svg class="rose-ico horde" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></svg>How to earn Nectar</h2>
         <div id="watch-chat" class="comeback" style="margin-top:0;margin-bottom:14px;border:2px solid #FF3BD4;background:linear-gradient(90deg, rgba(255,47,203,0.22), rgba(145,70,255,0.20));box-shadow:0 0 18px rgba(255,47,203,0.25);">
           <b style="font-size:15px;letter-spacing:0.5px;"><span style="color:#FF4FD8;">IMPORTANT</span><span style="color:#66EAFF;"> - WATCH-TIME NECTAR: CHAT EVERY 15 MINUTES!</span></b><br>
           Twitch doesn’t show who’s silently lurking, so <b>watch-time Nectar only counts when you chat</b>. To keep earning watch Nectar, <b>send at least one chat message every 15 minutes</b> while Tami is live. If you go quiet for 15+ minutes, your watch streak pauses until you chat again. <b>Talk in chat = get Nectar. Stay silent = no watch Nectar.</b>
@@ -376,7 +382,7 @@
   </div>
 
   <section class="card lore-card">
-    <h2><img class="horde" src="horde-icon.png" alt="">The Gospel of the Shaman Life</h2>
+    <h2><svg class="rose-ico horde" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></svg>The Gospel of the Shaman Life</h2>
     <p><span class="hl">In the beginning</span>, the elements were parched and the murlocs wandered without purpose. Then the ancestors sent Azeroth's greenest savior: <b>Thrall</b> — Son of Durotan, Warchief of the Horde and <span class="hl">Azerothian Jesus</span> — who taught the people to honor the elements, smash the unjust, and never skip second snack. And lo, the elements blessed the garden with a second coming: <b>TamiRoseTalks</b> — <span class="hl">Shaman of the Vibes</span>, Keeper of the Hummingbirds, and <span class="hl">co-Azerothian Jesus</span>. Two Jesuses, one Horde! Thus spake the ancestors: honor the elements, keep the streak alive, sip your Nectar — and always, always, <span class="hl">For the Horde!</span> <img class="horde-inline" src="horde-icon.png" alt=""></p>
   </section>
 
@@ -420,6 +426,8 @@ function ago(iso) {
   if (s < 86400) return Math.floor(s / 3600) + 'h ago';
   return Math.floor(s / 86400) + 'd ago';
 }
+const ROSE_PATH = "m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756";
+const ROSE_SVG = '<svg class="rose-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="' + ROSE_PATH + '"/></svg>';
 function renderLeaderboard(rows) {
   const el = document.getElementById('leaderboard');
   if (!rows || !rows.length) {
@@ -431,9 +439,10 @@ function renderLeaderboard(rows) {
     const sub = r.breakdown ? Object.keys(r.breakdown).filter(function (k) { return r.breakdown[k] > 0; })
       .sort(function (a, b) { return r.breakdown[b] - r.breakdown[a]; }).slice(0, 2)
       .map(function (k) { return (ACT[k] || ACT.bonus) + (LABEL[k] || esc(k)) + ' ' + fmt(r.breakdown[k]); }).join(ACT_SEP) : '';
-    const royal = r.rank <= 3 ? '<span class="royal-tag">Royal Roses</span>' : '';
+    const royal = r.rank <= 3 ? '<span class="royal-tag"><svg class="tag-rose" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="' + ROSE_PATH + '"/></svg>Royal Roses</span>' : '';
+    const rankInner = r.rank <= 3 ? ROSE_SVG : r.rank;
     return '<div class="lb-row' + cls + '">' +
-      '<div class="rank"><span class="num">' + r.rank + '</span></div>' +
+      '<div class="rank"><span class="num">' + rankInner + '</span></div>' +
       '<div class="who"><div class="name-row"><div class="name">' + esc(r.display || r.login) + '</div>' + royal + '</div>' + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</div>' +
       '<div class="pts">' + fmt(r.points) + '</div>' +
       '</div>';
