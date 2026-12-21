@@ -127,7 +127,7 @@
     filter: drop-shadow(0 1px 1px rgba(4, 8, 26, 0.90));
   }
   /* Podium medals stay bright circles */
-  /* Royal Roses podium badges: glowing rose icons — 1st magenta, 2nd purple, 3rd cyan */
+  /* Podium badges: glowing numbered medals — 1st magenta, 2nd purple, 3rd cyan */
   .lb-row.r1 .rank, .lb-row.r2 .rank, .lb-row.r3 .rank { border-radius: 50%; border-color: transparent; }
   .lb-row.r1 .rank { background: radial-gradient(circle at 50% 38%, rgba(255, 92, 220, 0.30) 0%, rgba(12, 8, 34, 0.95) 72%); box-shadow: 0 0 18px rgba(255, 47, 203, 0.75), inset 0 0 0 1.5px rgba(255, 92, 220, 0.85); }
   .lb-row.r2 .rank { background: radial-gradient(circle at 50% 38%, rgba(179, 136, 255, 0.30) 0%, rgba(10, 10, 40, 0.95) 72%); box-shadow: 0 0 16px rgba(124, 60, 255, 0.7), inset 0 0 0 1.5px rgba(179, 136, 255, 0.85); }
@@ -450,7 +450,6 @@ function ago(iso) {
   return Math.floor(s / 86400) + 'd ago';
 }
 const ROSE_PATH = "m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756";
-const ROSE_SVG = '<svg class="rose-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="' + ROSE_PATH + '"/></svg>';
 function renderLeaderboard(rows) {
   const el = document.getElementById('leaderboard');
   if (!rows || !rows.length) {
@@ -463,9 +462,8 @@ function renderLeaderboard(rows) {
       .sort(function (a, b) { return r.breakdown[b] - r.breakdown[a]; }).slice(0, 2)
       .map(function (k) { return (ACT[k] || ACT.bonus) + (LABEL[k] || esc(k)) + ' ' + fmt(r.breakdown[k]); }).join(ACT_SEP) : '';
     const royal = r.rank <= 3 ? '<span class="royal-tag"><svg class="tag-rose" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="' + ROSE_PATH + '"/></svg>Royal Roses</span>' : '';
-    const rankInner = r.rank <= 3 ? ROSE_SVG : r.rank;
     return '<div class="lb-row' + cls + '">' +
-      '<div class="rank"><span class="num">' + rankInner + '</span></div>' +
+      '<div class="rank"><span class="num">' + r.rank + '</span></div>' +
       '<div class="who"><div class="name-row"><div class="name">' + esc(r.display || r.login) + '</div>' + royal + '</div>' + (sub ? '<div class="sub">' + sub + '</div>' : '') + '</div>' +
       '<div class="pts">' + fmt(r.points) + '</div>' +
       '</div>';
