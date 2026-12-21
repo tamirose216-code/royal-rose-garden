@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -241,6 +241,13 @@
   .rule .desc { font-size: 13.5px; color: #A9C4FF; margin-top: 2px; line-height: 1.45; }
   .rule .val { font-family: 'Montserrat', sans-serif; font-weight: 900; color: var(--pink); font-size: 15px; white-space: nowrap; padding-top: 1px; }
   .rule .val small { display: block; font-weight: 700; font-size: 10px; letter-spacing: 1.5px; color: #B388FF; text-align: right; margin-top: 2px; }
+  /* Tier color scale: T1 blue/cyan, T2 purple, T3 magenta */
+  .t1 { color: #66EAFF; }
+  .t2 { color: #B388FF; }
+  .t3 { color: #FF5CDC; }
+  .rule .desc .t1, .rule .desc .t2, .rule .desc .t3 { font-weight: 800; }
+  .val.tiers .trow { display: flex; justify-content: flex-end; align-items: baseline; gap: 6px; line-height: 1.28; }
+  .val.tiers .trow .tlab { font-size: 10px; font-weight: 900; letter-spacing: 1px; }
   .comeback { margin-top: 14px; padding: 12px 14px; border-radius: 14px; font-size: 13.5px; line-height: 1.55; color: #B388FF; background: linear-gradient(90deg, rgba(0, 180, 255, 0.16), rgba(140, 60, 255, 0.16)); border: 1px solid rgba(0, 229, 255, 0.45); }
   .comeback code { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--cyan); background: rgba(6, 16, 40, 0.5); padding: 1px 6px; border-radius: 6px; }
 
@@ -290,6 +297,11 @@
   .feed-item .what .act-ico { vertical-align: -3px; margin-right: 5px; }
   .check-result .act-ico { width: 14px; height: 14px; vertical-align: -2px; margin-right: 3px; }
   .check-result .sep { color: #8FA8FF; font-weight: 800; }
+  /* Tier tokens in activity lines (e.g. "New T2 sub", "Gifted 5 T3 subs") */
+  .tt { font-weight: 800; }
+  .tt.t1 { color: #66EAFF; }
+  .tt.t2 { color: #B388FF; }
+  .tt.t3 { color: #FF5CDC; }
 
   .lore-card { margin-top: 22px; }
   .lore-card p { color: var(--dim); font-size: 15px; line-height: 1.75; margin-bottom: 10px; letter-spacing: 0.2px; }
@@ -350,9 +362,9 @@
           Twitch doesn’t show who’s silently lurking, so <b>watch-time Nectar only counts when you chat</b>. To keep earning watch Nectar, <b>send at least one chat message every 15 minutes</b> while Tami is live. If you go quiet for 15+ minutes, your watch streak pauses until you chat again. <b>Talk in chat = get Nectar. Stay silent = no watch Nectar.</b>
         </div>
         <div class="rule"><div class="ico cyan"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.7 12 20 12 20z"/></svg></div><div class="body"><div class="title">Follow the stream</div><div class="desc">First sip is on the house — welcome to the garden of Azeroth, champion!</div></div><div class="val">100<small>NECTAR</small></div></div>
-        <div class="rule"><div class="ico purple"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg></div><div class="body"><div class="title">Subscribe</div><div class="desc">Pledge your blade to the Horde — T1 / T2 / T3. New subs get the base drop.</div></div><div class="val">500<span style="font-size:11px;color:#B388FF"> / </span>1,000<span style="font-size:11px;color:#B388FF"> / </span>1,500<small>NECTAR</small></div></div>
-        <div class="rule"><div class="ico magenta"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 4.5 6 5 9 0-3 5-4 5-9M7 21c0-5 4.5-6 5-9 0 3 5 4 5 9"/></svg></div><div class="body"><div class="title">Keep that streak alive (resub)</div><div class="desc">Every month standing with Thrall and Sylvanas adds a little more sweetness.</div></div><div class="val">base + 75/mo<small>PER MONTH</small></div></div>
-        <div class="rule"><div class="ico cyan"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18v3.5H3zM12 9v11M12 9c-1.5-4-5.5-3-4.5 0M12 9c1.5-4 5.5-3 4.5 0"/></svg></div><div class="body"><div class="title">Gift subs</div><div class="desc">Share the spoils of Azeroth — per gifted sub, T1 / T2 / T3. The more you gift, the bigger the jar.</div></div><div class="val">300<span style="font-size:11px;color:#B388FF"> / </span>450<span style="font-size:11px;color:#B388FF"> / </span>600<small>EACH</small></div></div>
+        <div class="rule"><div class="ico purple"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg></div><div class="body"><div class="title">Subscribe</div><div class="desc">Pledge your blade to the Horde — <span class="t1">T1</span> / <span class="t2">T2</span> / <span class="t3">T3</span>. Higher tiers scale much bigger.</div></div><div class="val tiers"><div class="trow t1"><span class="tlab">T1</span>500</div><div class="trow t2"><span class="tlab">T2</span>1,500</div><div class="trow t3"><span class="tlab">T3</span>3,000</div><small>NECTAR</small></div></div>
+        <div class="rule"><div class="ico magenta"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 4.5 6 5 9 0-3 5-4 5-9M7 21c0-5 4.5-6 5-9 0 3 5 4 5 9"/></svg></div><div class="body"><div class="title">Keep that streak alive (resub)</div><div class="desc">Every month standing with Thrall and Sylvanas adds a little more sweetness — base scales with <span class="t1">T1</span> / <span class="t2">T2</span> / <span class="t3">T3</span>, plus 75 per extra month.</div></div><div class="val">base + 75/mo<small>PER MONTH</small></div></div>
+        <div class="rule"><div class="ico cyan"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18v3.5H3zM12 9v11M12 9c-1.5-4-5.5-3-4.5 0M12 9c1.5-4 5.5-3 4.5 0"/></svg></div><div class="body"><div class="title">Gift subs</div><div class="desc">Share the spoils of Azeroth — per gifted sub: <span class="t1">T1</span> / <span class="t2">T2</span> / <span class="t3">T3</span>. The more you gift, the bigger the jar.</div></div><div class="val tiers"><div class="trow t1"><span class="tlab">T1</span>400</div><div class="trow t2"><span class="tlab">T2</span>1,000</div><div class="trow t3"><span class="tlab">T3</span>2,000</div><small>EACH</small></div></div>
 <div class="rule" style="border:1.5px solid rgba(255,59,212,0.55); background:rgba(255,47,203,0.10); border-radius:14px; padding:10px 10px; margin:4px 0;"><div class="ico purple"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></div><div class="body"><div class="title">Watch time streak <span style="color:#FF5CDC;font-size:12px;">(CHAT REQUIRED)</span></div><div class="desc">Hang out with Sylvanas - every minute watched earns nectar &#215; the days in a row you watch (day 1 = &#215;1, day 2 = &#215;2, day 3 = &#215;3 ...). Subs get a +0.5 bonus! <b style="color:#FF8AE8;">Important: you must send at least 1 chat message every 15 minutes while live to count as “watching.” Silent lurking does NOT earn watch Nectar.</b></div></div><div class="val">1 &#215; day streak<small>PER MIN / SUBS +0.5</small></div></div>
         <div class="rule"><div class="ico magenta"><svg viewBox="0 0 24 24"><path d="M4 8.5h12.5v5.8a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16.5 10h1.8a3 3 0 0 1 0 6h-1.8M8 3c0 1.4 1 1.9 1 3.3M12 3c0 1.4 1 1.9 1 3.3M3 21h15"/></svg></div><div class="body"><div class="title">Ko-fi tip</div><div class="desc">Toss a coin into the Horde war chest — every dollar tipped through Ko-fi.</div></div><div class="val">100 per $1<small>NECTAR</small></div></div>
         <div class="rule"><div class="ico cyan"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.2 7.3 7.3 2.2-7.3 2.2L12 21.5l-2.2-7.3L2.5 12l7.3-2.2z"/></svg></div><div class="body"><div class="title">Cheer bits</div><div class="desc">Every bit beats the Horde war drums louder — and counts!</div></div><div class="val">1 per bit<small>NECTAR</small></div></div>
@@ -394,6 +406,11 @@ function esc(s) {
   });
 }
 function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
+function tintTiers(html) {
+  return String(html == null ? '' : html).replace(/\bT([123])\b/g, function (m, n) {
+    return '<span class="tt t' + n + '">' + m + '</span>';
+  });
+}
 function ago(iso) {
   const t = new Date(iso).getTime();
   if (!Number.isFinite(t)) return '';
@@ -432,7 +449,7 @@ function renderRecent(rows) {
     return '<div class="feed-item">' +
       '<span class="pts">+' + fmt(r.points) + '</span>' +
       '<span class="who">' + esc(r.display || r.login) + '</span>' +
-      '<span class="what">' + (ACT[r.type] || ACT.bonus) + esc(r.detail || r.type) + '</span>' +
+      '<span class="what">' + (ACT[r.type] || ACT.bonus) + tintTiers(esc(r.detail || r.type)) + '</span>' +
       '<span class="when">' + esc(ago(r.time)) + '</span>' +
       '</div>';
   }).join('');
