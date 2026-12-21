@@ -129,7 +129,7 @@
   .lb-row.r1 .rank .num { background-image: none; -webkit-background-clip: border-box; background-clip: border-box; color: #1A0735; -webkit-text-fill-color: #1A0735; filter: none; }
   .lb-row.r2 .rank .num { background-image: none; -webkit-background-clip: border-box; background-clip: border-box; color: #140A33; -webkit-text-fill-color: #140A33; filter: none; }
   .lb-row.r3 .rank .num { background-image: none; -webkit-background-clip: border-box; background-clip: border-box; color: #07112E; -webkit-text-fill-color: #07112E; filter: none; }
-  /* Podium badge sparkles: #1 biggest + 3 sparkles, #2 medium + 2, #3 smallest + 1 */
+  /* Podium badge sparkles: #1 biggest + 4 sparkles + hot glow, #2 medium + 3, #3 subtle + 2 */
   .lb-row.r1 .rank, .lb-row.r2 .rank, .lb-row.r3 .rank { position: relative; }
   .lb-row.r1 .rank .num, .lb-row.r2 .rank .num, .lb-row.r3 .rank .num { position: relative; z-index: 1; }
   .lb-row.r1 .rank::before,
@@ -137,38 +137,57 @@
   .lb-row.r2 .rank::before,
   .lb-row.r2 .rank::after,
   .lb-row.r3 .rank::before,
-  .lb-row.r1 .rank .num::before {
-    content: ''; position: absolute; pointer-events: none; z-index: 2;
-    width: 14px; height: 14px; top: -6px; right: -5px;
-    clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
-    background: linear-gradient(135deg, #fff 0%, #FFB3EC 45%, #FF4FD8 100%);
-    filter: drop-shadow(0 0 4px rgba(255, 92, 220, 0.95));
-    animation: badge-sparkle 1.7s ease-in-out infinite;
+  .lb-row.r3 .rank::after,
+  .lb-row.r2 .rank .num::before,
+  .lb-row.r1 .rank .num::before,
+  .lb-row.r1 .rank .num::after {
+    content: ''; position: absolute; pointer-events: none; z-index: 3;
+    width: 20px; height: 20px; top: -9px; right: -8px;
+    clip-path: polygon(50% 0%, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0% 50%, 42% 42%);
+    background: radial-gradient(circle at 50% 50%, #fff 0%, #fff 28%, #FFC2F2 55%, #FF4FD8 100%);
+    filter: drop-shadow(0 0 5px rgba(255, 92, 220, 1)) drop-shadow(0 0 10px rgba(255, 79, 216, 0.75));
+    animation: badge-sparkle 1.5s ease-in-out infinite;
   }
   .lb-row.r1 .rank::after, .lb-row.r2 .rank::after {
-    top: auto; right: auto; bottom: -5px; left: -5px; width: 11px; height: 11px;
-    animation-delay: -0.75s;
+    top: auto; right: auto; bottom: -7px; left: -7px; width: 14px; height: 14px;
+    animation-delay: -0.55s;
   }
   .lb-row.r1 .rank .num::before {
-    top: -10px; right: auto; left: -13px; width: 8px; height: 8px;
-    animation-delay: -1.25s;
+    top: -13px; right: auto; left: -16px; width: 11px; height: 11px;
+    animation-delay: -0.95s;
   }
-  .lb-row.r2 .rank::before, .lb-row.r2 .rank::after {
-    background: linear-gradient(135deg, #fff 0%, #DDD0FF 50%, #B388FF 100%);
-    filter: drop-shadow(0 0 3px rgba(179, 136, 255, 0.9));
-    animation-duration: 2.6s;
+  .lb-row.r1 .rank .num::after {
+    top: 18px; right: auto; left: 16px; width: 9px; height: 9px;
+    animation-delay: -1.2s;
   }
-  .lb-row.r2 .rank::before { width: 10px; height: 10px; top: -5px; right: -4px; }
-  .lb-row.r2 .rank::after { width: 7px; height: 7px; bottom: -4px; left: -4px; }
-  .lb-row.r3 .rank::before {
-    width: 7px; height: 7px; top: -4px; right: -3px;
-    background: linear-gradient(135deg, #fff 0%, #C2F6FF 50%, #66EAFF 100%);
-    filter: drop-shadow(0 0 2px rgba(102, 234, 255, 0.85));
-    animation-duration: 3.8s; animation-delay: -1.5s;
+  .lb-row.r1 .rank { animation: badge-glow-1 1.5s ease-in-out infinite; }
+  .lb-row.r2 .rank::before, .lb-row.r2 .rank::after, .lb-row.r2 .rank .num::before {
+    background: radial-gradient(circle at 50% 50%, #fff 0%, #fff 25%, #E2D6FF 55%, #B388FF 100%);
+    filter: drop-shadow(0 0 4px rgba(179, 136, 255, 0.95));
+    animation-duration: 2.1s;
   }
+  .lb-row.r2 .rank::before { width: 15px; height: 15px; top: -7px; right: -6px; }
+  .lb-row.r2 .rank::after { width: 11px; height: 11px; bottom: -6px; left: -6px; }
+  .lb-row.r2 .rank .num::before { top: -10px; right: auto; left: -12px; width: 8px; height: 8px; animation-delay: -1s; }
+  .lb-row.r2 .rank { animation: badge-glow-2 2.1s ease-in-out infinite; }
+  .lb-row.r3 .rank::before, .lb-row.r3 .rank::after {
+    background: radial-gradient(circle at 50% 50%, #fff 0%, #fff 25%, #C2F6FF 55%, #66EAFF 100%);
+    filter: drop-shadow(0 0 3px rgba(102, 234, 255, 0.9));
+    animation-duration: 2.9s;
+  }
+  .lb-row.r3 .rank::before { width: 11px; height: 11px; top: -5px; right: -4px; }
+  .lb-row.r3 .rank::after { width: 8px; height: 8px; bottom: -4px; left: -4px; animation-delay: -1.3s; }
   @keyframes badge-sparkle {
-    0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
-    50% { opacity: 1; transform: scale(1) rotate(90deg); }
+    0%, 100% { opacity: 0; transform: scale(0.15) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.3) rotate(110deg); }
+  }
+  @keyframes badge-glow-1 {
+    0%, 100% { box-shadow: 0 0 18px rgba(255, 47, 203, 0.70); }
+    50% { box-shadow: 0 0 34px rgba(255, 79, 216, 1), 0 0 16px rgba(255, 255, 255, 0.55), 0 0 8px #fff; }
+  }
+  @keyframes badge-glow-2 {
+    0%, 100% { box-shadow: 0 0 16px rgba(124, 60, 255, 0.65); }
+    50% { box-shadow: 0 0 24px rgba(179, 136, 255, 0.9), 0 0 8px rgba(255, 255, 255, 0.35); }
   }
   .lb-row .who { flex: 1 1 auto; min-width: 0; }
   .lb-row .name-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
