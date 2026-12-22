@@ -43,26 +43,26 @@
     border-radius: 18px;
     background: linear-gradient(95deg, rgba(255, 79, 216, 0.26) 0%, rgba(145, 70, 255, 0.24) 50%, rgba(0, 207, 255, 0.24) 100%);
     border: 2.5px solid #FF5CDC;
-    box-shadow: 0 0 26px rgba(255, 79, 216, 0.5), 0 0 38px rgba(102, 234, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    box-shadow: 0 0 26px rgba(255, 79, 216, 0.5), 0 0 38px rgba(102, 234, 255, 0.25), inset 0 1px 0 rgba(102, 234, 255, 0.30);
     animation: rules-glow 1.9s ease-in-out infinite alternate;
   }
   @keyframes rules-glow {
-    from { box-shadow: 0 0 18px rgba(255, 79, 216, 0.42), 0 0 28px rgba(102, 234, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
-    to   { box-shadow: 0 0 34px rgba(255, 79, 216, 0.78), 0 0 50px rgba(102, 234, 255, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+    from { box-shadow: 0 0 18px rgba(255, 79, 216, 0.42), 0 0 28px rgba(102, 234, 255, 0.18), inset 0 1px 0 rgba(102, 234, 255, 0.30); }
+    to   { box-shadow: 0 0 34px rgba(255, 79, 216, 0.78), 0 0 50px rgba(102, 234, 255, 0.42), inset 0 1px 0 rgba(102, 234, 255, 0.35); }
   }
   .rules-copy {
     font-family: 'Montserrat', sans-serif; font-weight: 900;
     font-size: clamp(18px, 2.7vw, 24px); letter-spacing: 0.3px; line-height: 1.25;
-    color: #FFFFFF; text-shadow: 0 0 14px rgba(255, 79, 216, 0.75), 0 2px 4px rgba(4, 8, 26, 0.85);
+    color: var(--cyan); text-shadow: 0 0 14px rgba(255, 79, 216, 0.75), 0 2px 4px rgba(4, 8, 26, 0.85);
   }
-  .rules-copy .go { color: var(--cyan); text-shadow: 0 0 14px rgba(102, 234, 255, 0.85), 0 2px 4px rgba(4, 8, 26, 0.85); }
+  .rules-copy .go { color: #FF8FF8; text-shadow: 0 0 14px rgba(102, 234, 255, 0.85), 0 2px 4px rgba(4, 8, 26, 0.85); }
   .rules-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     padding: 13px 26px; border-radius: 999px;
     font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 16px; letter-spacing: 0.4px;
     color: #061028 !important; text-decoration: none; white-space: nowrap;
     background: linear-gradient(90deg, #66EAFF 0%, #9AB8FF 45%, #FF8FF8 100%);
-    border: 2px solid #FFFFFF;
+    border: 2px solid #66EAFF;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 20px rgba(102, 234, 255, 0.55);
     transition: transform 0.14s ease, filter 0.14s ease;
   }
@@ -156,14 +156,14 @@
     width: 100%; padding: 15px 22px;
     border-radius: 14px;
     text-decoration: none;
-    font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 18px; letter-spacing: 0.5px; color: #fff;
+    font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 18px; letter-spacing: 0.5px; color: #061028;
     background: linear-gradient(90deg, #5865F2 0%, #7C5CFF 45%, #FF4FD8 100%);
     border: 2px solid rgba(102, 234, 255, 0.72);
     box-shadow: 0 10px 26px rgba(88, 101, 242, 0.5), 0 0 26px rgba(255, 79, 216, 0.35);
     transition: transform 0.15s ease, filter 0.15s ease;
   }
   .open-discord-btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
-  .open-discord-btn svg { width: 28px; height: 28px; fill: #fff; flex: 0 0 auto; }
+  .open-discord-btn svg { width: 28px; height: 28px; fill: #061028; flex: 0 0 auto; }
   .open-discord-btn small { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.6px; opacity: 0.92; margin-top: 2px; }
   .open-discord-btn .lbl { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
 
