@@ -22,10 +22,10 @@
     --hot: #ff5cdc;
     --ink: #A6DCFF;
     --dim: #B388FF;
-    --frost-cyan: #66EAFF;
     --frost-lav: #C9A6FF;
     --bg: #04050F;
-    --card: rgba(16, 18, 46, 0.72);
+    --card-lo: rgba(10, 10, 50, 0.92);
+    --card-hi: rgba(22, 22, 96, 0.92);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   ::selection { background: rgba(145, 70, 255, 0.55); color: #B388FF; }
@@ -35,105 +35,141 @@
   ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #7CF2FF 0%, #B07CFF 50%, #FF6FE0 100%); }
   html { scrollbar-color: #9146FF #070a1a; scrollbar-width: thin; }
   a { color: #7CF2FF; }
-  html, body { min-height: 100%; background: var(--bg); color: var(--ink); font-family: 'Raleway', sans-serif; }
+  html, body { min-height: 100%; background: var(--bg); color: var(--ink); font-family: 'Raleway', sans-serif; overflow-x: hidden; }
   body {
     background:
       radial-gradient(ellipse 70% 55% at 16% 0%, rgba(0, 170, 255, 0.34) 0%, transparent 62%),
       radial-gradient(ellipse 62% 55% at 88% 6%, rgba(92, 92, 255, 0.34) 0%, transparent 62%),
-      radial-gradient(ellipse 55% 50% at 68% 44%, rgba(145, 70, 255, 0.28) 0%, transparent 62%),
+      radial-gradient(55% 50% at 68% 44%, rgba(145, 70, 255, 0.24) 0%, transparent 62%),
       radial-gradient(ellipse 80% 62% at 50% 106%, rgba(255, 47, 203, 0.24) 0%, transparent 64%),
       var(--bg);
-    padding: 34px 20px 70px;
+    padding: 36px 20px 64px;
   }
-  .shell { max-width: 1120px; margin: 0 auto; }
+  .shell { max-width: 1220px; margin: 0 auto; }
 
-  header { text-align: center; margin-bottom: 30px; position: relative; }
+  /* ---------- generated SVG helpers ---------- */
+  .rose-ico { width: 20px; height: 20px; flex: 0 0 auto; display: block; color: #FF5CDC; filter: drop-shadow(0 0 6px rgba(255, 79, 216, 0.6)); }
+  .rose-ico.sm { width: 13px; height: 13px; }
+  .rose-inline { width: 1.05em; height: 1.05em; display: inline-block; vertical-align: -0.16em; margin: 0 3px; color: #FF5CDC; filter: drop-shadow(0 0 5px rgba(255, 79, 216, 0.55)); }
+  .horde-inline { height: 1.05em; width: auto; vertical-align: -0.16em; display: inline-block; margin: 0 2px; filter: drop-shadow(0 1px 1px rgba(4, 8, 26, 0.9)); }
+
+  /* ---------- hero ---------- */
+  .hero { text-align: center; margin-bottom: 30px; }
   .kicker {
-    font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 4px; text-transform: uppercase;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+    font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 12.5px; letter-spacing: 3.6px; text-transform: uppercase;
     background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink), var(--cyan));
     background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: shimmer 8s linear infinite; margin-bottom: 12px;
+    animation: shimmer 8s linear infinite; margin-bottom: 14px;
   }
+  .kicker .rose-ico { width: 15px; height: 15px; color: #FF5CDC; }
   @keyframes shimmer { to { background-position: -200% 0; } }
-  h1 {
+  .hero-title { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 2.4vw, 28px); }
+  .hero-title h1 {
     font-family: 'Montserrat', sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 2px;
-    font-size: clamp(38px, 6vw, 78px); line-height: 1;
+    font-size: clamp(34px, 5.6vw, 76px); line-height: 1;
     background: linear-gradient(90deg, #FF2FCB 0%, #A64DFF 35%, #4F7BFF 65%, #00E5FF 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 1px 1px rgba(4, 8, 26, 0.90));
+    filter: drop-shadow(0 1px 1px rgba(4, 8, 26, 0.9));
   }
-  .tag { margin-top: 14px; color: var(--dim); font-size: clamp(15px, 1.55vw, 19px); letter-spacing: 0.4px; }
+  .hero-rose { width: clamp(30px, 4.8vw, 62px); height: clamp(30px, 4.8vw, 62px); flex: 0 0 auto; color: #FF5CDC; filter: drop-shadow(0 0 10px rgba(255, 79, 216, 0.75)) drop-shadow(0 0 24px rgba(145, 70, 255, 0.5)); }
+  .tag { margin-top: 16px; color: var(--dim); font-size: clamp(15px, 1.5vw, 18px); letter-spacing: 0.4px; line-height: 1.5; }
   .tag b { color: #66EAFF; font-weight: 700; }
   .lore {
-    margin: 12px auto 0; max-width: 720px; font-family: 'Montserrat', sans-serif; font-weight: 700;
-    font-size: clamp(12px, 1.1vw, 14px); letter-spacing: 0.6px; line-height: 1.6;
-    color: #C08CFF;
+    margin: 12px auto 0; max-width: 780px; font-family: 'Montserrat', sans-serif; font-weight: 700;
+    font-size: clamp(12px, 1.05vw, 13.5px); letter-spacing: 0.5px; line-height: 1.65; color: #C08CFF;
   }
-  .lore b {
-    background: linear-gradient(90deg, #00E5FF 0%, #3F8BFF 28%, #A64DFF 62%, #FF3BD4 90%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
+  .lore b { background: linear-gradient(90deg, #00E5FF 0%, #3F8BFF 28%, #A64DFF 62%, #FF3BD4 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-  .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 22px; align-items: start; }
+  /* ---------- cards + section titles ---------- */
   .card {
-    background: linear-gradient(145deg, rgba(22, 22, 96, 0.94) 0%, rgba(10, 10, 50, 0.90) 100%);
-    border: 1.5px solid rgba(0, 229, 255, 0.52);
+    background: linear-gradient(145deg, var(--card-hi) 0%, var(--card-lo) 100%);
+    border: 1.5px solid rgba(0, 229, 255, 0.46);
     border-radius: 22px;
-    padding: 22px 22px 20px;
-    box-shadow: 0 8px 0 rgba(2, 4, 22, 0.60), inset 0 0 0 1px rgba(102, 234, 255, 0.22), inset 0 1px 0 rgba(102, 234, 255, 0.30);
-    
+    padding: 24px 24px 22px;
+    box-shadow: 0 6px 0 rgba(2, 4, 22, 0.55), inset 0 0 0 1px rgba(102, 234, 255, 0.18), inset 0 1px 0 rgba(102, 234, 255, 0.26);
   }
-  .card h2 {
-    font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 2.7px; text-transform: uppercase;
-    margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+  .section-head { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 18px; text-align: center; }
+  .section-title {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: 2.6px; text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .section-title .title-text {
     background-image: linear-gradient(90deg, #00E5FF 0%, #3F8BFF 34%, #A64DFF 68%, #FF2FCB 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 1px 1px rgba(4, 8, 26, 0.90));
+    filter: drop-shadow(0 1px 1px rgba(4, 8, 26, 0.9));
   }
-  .card h2 .horde { height: 18px; width: auto; flex: 0 0 auto; display: block; filter: drop-shadow(0 1px 1px rgba(4, 8, 26, 0.90)); }
-  .card h2 .rose-ico { width: 20px; height: 20px; flex: 0 0 auto; display: block; color: #FF5CDC; filter: drop-shadow(0 0 6px rgba(255, 79, 216, 0.55)); }
-  .kicker .rose-ico { width: 15px; height: 15px; display: inline-block; vertical-align: -2px; margin-right: 6px; color: #FF5CDC; filter: drop-shadow(0 0 5px rgba(255, 79, 216, 0.65)); }
-  .kicker .rose-ico:last-child { margin-right: 0; margin-left: 6px; }
-  .rose-inline { width: 1.05em; height: 1.05em; display: inline-block; vertical-align: -0.16em; margin: 0 2px; color: #FF5CDC; filter: drop-shadow(0 0 5px rgba(255, 79, 216, 0.55)); }
-  .royal-tag .tag-rose { width: 12px; height: 12px; display: block; flex: 0 0 auto; color: #FF8FF8; }
-  .lb-row .rose-ico { width: 27px; height: 27px; display: block; filter: drop-shadow(0 0 6px currentColor); }
-  .card h2 small { margin-left: auto; font-weight: 700; font-size: 12px; letter-spacing: 1.4px; color: #66EAFF; -webkit-text-fill-color: #66EAFF; text-transform: none; }
+  .section-title .rose-ico { width: 19px; height: 19px; }
+  .stat-pill {
+    display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1.2px;
+    color: #66EAFF; background: rgba(6, 14, 40, 0.6); border: 1px solid rgba(102, 234, 255, 0.3);
+    padding: 4px 12px; border-radius: 999px; min-height: 0;
+  }
+  .stat-pill:empty { display: none; }
 
-  /* leaderboard */
-  .lb-row {
-    display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px;
-    /* 4th+: 3-color gradient (sky -> purple -> pink) */
-    border: 1.5px solid rgba(102, 200, 255, 0.62);
-    background: linear-gradient(90deg, rgba(0, 150, 255, 0.28) 0%, rgba(110, 92, 255, 0.22) 52%, rgba(255, 47, 203, 0.24) 100%);
-    margin-bottom: 9px;
-    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+  /* ---------- check your roses (right sidebar, above Recent Blooms) ---------- */
+  .side-stack { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+  .check-card { margin: 0; text-align: center; }
+  .checker { display: flex; gap: 10px; max-width: 620px; margin: 0 auto 10px; }
+  .checker input {
+    flex: 1 1 auto; min-width: 0; padding: 12px 14px; border-radius: 12px; outline: none;
+    background: rgba(4, 6, 24, 0.88); border: 1.5px solid rgba(0, 229, 255, 0.6); color: #66EAFF;
+    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px;
   }
-  .lb-row:hover { border-color: #66EAFF; background: linear-gradient(135deg, rgba(26, 70, 170, 0.85), rgba(60, 22, 140, 0.85)); transform: translateX(3px); }
+  .checker input::placeholder { color: #8C8CFF; opacity: 1; }
+  .checker input:focus { border-color: #FF3BD4; box-shadow: 0 0 16px rgba(255, 47, 203, 0.45); }
+  .checker button {
+    padding: 12px 20px; border-radius: 12px; border: none; cursor: pointer;
+    font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #081026;
+    background: linear-gradient(135deg, #00E5FF 0%, #2F7BFF 34%, #8C3BFF 66%, #FF2FCB 100%);
+    box-shadow: 0 4px 0 rgba(70, 20, 130, 0.75), 0 0 0 1px rgba(0, 240, 255, 0.45);
+  }
+  .checker button:hover { filter: brightness(1.12); }
+  .check-result { font-size: 15px; line-height: 1.55; min-height: 22px; color: #B8C2FF; }
+  .check-result .big { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 26px; color: #66EAFF; }
+  .check-result .muted { color: #B388FF; }
+  .check-result b { color: #66EAFF; }
+  .check-result .sep { color: #8FA8FF; font-weight: 800; }
+  .check-result .act-ico { width: 14px; height: 14px; vertical-align: -2px; margin-right: 3px; }
+
+  /* ---------- main two-column area ---------- */
+  .main-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 22px; align-items: start; }
+
+  /* ---------- leaderboard ---------- */
+  .lb-row {
+    display: flex; align-items: center; gap: 14px; padding: 11px 14px; border-radius: 14px;
+    border: 1.5px solid rgba(102, 200, 255, 0.56);
+    background: linear-gradient(90deg, rgba(0, 150, 255, 0.26) 0%, rgba(110, 92, 255, 0.2) 52%, rgba(255, 47, 203, 0.22) 100%);
+    margin-bottom: 8px; transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+  }
+  .lb-row:last-child { margin-bottom: 0; }
+  .lb-row:hover { border-color: #66EAFF; transform: translateX(3px); }
   .lb-row.r1 { border-color: #FF3BD4; background: linear-gradient(90deg, rgba(255, 47, 203, 0.32), rgba(140, 50, 255, 0.22) 55%, rgba(255, 47, 203, 0.20)); box-shadow: 0 0 0 1px rgba(255, 47, 203, 0.35); }
   .lb-row.r2 { border-color: #9B6CFF; background: linear-gradient(90deg, rgba(124, 60, 255, 0.30), rgba(124, 60, 255, 0.12)); }
   .lb-row.r3 { border-color: #00E5FF; background: linear-gradient(90deg, rgba(0, 229, 255, 0.26), rgba(0, 229, 255, 0.10)); }
-  /* 4th+: squircle glass chips with a 3-color gradient outline + gradient numeral (clearly not the 3rd-place medal) */
   .lb-row .rank {
     width: 40px; height: 40px; border-radius: 12px; flex: 0 0 40px; display: flex; align-items: center; justify-content: center;
-    font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 19px; line-height: 1;
+    font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 19px; line-height: 1; position: relative;
+  }
+  /* Regular badges (4th+): rose + number pill in the cyan -> purple -> magenta gradient */
+  .lb-row:not(.r1):not(.r2):not(.r3) .rank {
+    width: auto; min-width: 58px; height: 38px; flex: 0 0 auto; gap: 5px; padding: 0 11px 0 7px; border-radius: 999px;
+    border: 2px solid transparent; overflow: visible;
     background:
       linear-gradient(180deg, #0a1660 0%, #070d3c 100%) padding-box,
-      linear-gradient(135deg, #00C8FF 0%, #6F6BFF 50%, #FF2FCB 100%) border-box;
-    border: 2.5px solid transparent;
-    box-shadow: 0 0 14px rgba(60, 150, 255, 0.38), inset 0 1px 0 rgba(160, 200, 255, 0.30);
+      linear-gradient(135deg, #00E5FF 0%, #5FE0FF 16%, #7A5CFF 46%, #B07CFF 66%, #FF2FCB 100%) border-box;
+    box-shadow: 0 0 12px rgba(102, 170, 255, 0.35), inset 0 1px 0 rgba(160, 200, 255, 0.25);
   }
-  .lb-row .rank .num {
-    display: inline-block;
-    background-image: linear-gradient(135deg, #5FE0FF 0%, #9F8CFF 50%, #FF5CDC 100%);
-    -webkit-background-clip: text; background-clip: text;
-    color: transparent; -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 1px 1px rgba(4, 8, 26, 0.90));
+  .lb-row:not(.r1):not(.r2):not(.r3) .rank .rank-rose { width: 22px; height: 22px; display: block; flex: 0 0 auto; position: relative; z-index: 1; filter: drop-shadow(0 0 4px rgba(159, 140, 255, 0.7)); }
+  .lb-row:not(.r1):not(.r2):not(.r3) .rank .num {
+    position: relative; z-index: 1; display: inline-block; background-image: linear-gradient(135deg, #5FE0FF 0%, #9F8CFF 50%, #FF5CDC 100%);
+    background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+    filter: drop-shadow(0 1px 1px rgba(4, 8, 26, 0.9)); font-size: 19px; font-weight: 900; line-height: 1;
+    animation: rank-gradient-flow 4s linear infinite;
   }
-  /* Podium: 1st magenta, 2nd purple, 3rd cyan — every medal is a rose + number card */
-  .lb-row.r1 .rank, .lb-row.r2 .rank, .lb-row.r3 .rank { border-color: transparent; position: relative; }
-  .lb-row.r1 .rank, .lb-row.r2 .rank, .lb-row.r3 .rank {
-    width: auto; flex: 0 0 auto; gap: 5px; padding: 0 12px 0 8px; border-radius: 999px;
-  }
+  /* Podium: 1st magenta, 2nd purple, 3rd cyan */
+  .lb-row.r1 .rank, .lb-row.r2 .rank, .lb-row.r3 .rank { width: auto; flex: 0 0 auto; gap: 5px; padding: 0 12px 0 8px; border-radius: 999px; border-color: transparent; }
   .lb-row.r1 .rank { min-width: 66px; height: 40px; background: linear-gradient(135deg, rgba(255, 92, 220, 0.42) 0%, rgba(24, 8, 44, 0.96) 55%, rgba(255, 47, 203, 0.30) 100%); box-shadow: 0 0 20px rgba(255, 47, 203, 0.78), inset 0 1px 0 rgba(255, 224, 250, 0.55), inset 0 0 0 1.5px rgba(255, 140, 236, 0.92); animation: badge-glow-1 1.5s ease-in-out infinite; }
   .lb-row.r2 .rank { min-width: 66px; height: 40px; background: linear-gradient(135deg, rgba(179, 136, 255, 0.40) 0%, rgba(16, 10, 48, 0.96) 55%, rgba(145, 70, 255, 0.30) 100%); box-shadow: 0 0 16px rgba(124, 60, 255, 0.72), inset 0 1px 0 rgba(230, 220, 255, 0.50), inset 0 0 0 1.5px rgba(196, 160, 255, 0.9); animation: badge-glow-2 2.1s ease-in-out infinite; }
   .lb-row.r3 .rank { min-width: 62px; height: 38px; background: linear-gradient(135deg, rgba(102, 234, 255, 0.38) 0%, rgba(6, 14, 38, 0.96) 55%, rgba(0, 180, 255, 0.28) 100%); box-shadow: 0 0 16px rgba(0, 229, 255, 0.7), inset 0 1px 0 rgba(200, 246, 255, 0.55), inset 0 0 0 1.5px rgba(102, 234, 255, 0.9); animation: badge-glow-3 2.9s ease-in-out infinite; }
@@ -179,262 +215,282 @@
   .lb-row.r3 .name-sparkles i:nth-child(1) { width: 9px; height: 9px; top: -6px; right: -6px; }
   .lb-row.r3 .name-sparkles i:nth-child(2) { width: 7px; height: 7px; bottom: -6px; left: -5px; animation-delay: -1.3s; }
   .lb-row.r3 .name-sparkles i:nth-child(3), .lb-row.r3 .name-sparkles i:nth-child(4) { display: none; }
-  @keyframes badge-sparkle {
-    0%, 100% { opacity: 0; transform: scale(0.15) rotate(0deg); }
-    50% { opacity: 1; transform: scale(1.3) rotate(110deg); }
-  }
-  @keyframes badge-glow-1 {
-    0%, 100% { box-shadow: 0 0 20px rgba(255, 47, 203, 0.78), inset 0 1px 0 rgba(255, 224, 250, 0.55), inset 0 0 0 1.5px rgba(255, 140, 236, 0.92); }
-    50% { box-shadow: 0 0 34px rgba(255, 79, 216, 1), 0 0 18px rgba(255, 255, 255, 0.55), inset 0 1px 0 rgba(255, 240, 252, 0.8), inset 0 0 0 1.5px rgba(255, 200, 248, 1); }
-  }
-  @keyframes badge-glow-2 {
-    0%, 100% { box-shadow: 0 0 16px rgba(124, 60, 255, 0.72), inset 0 1px 0 rgba(230, 220, 255, 0.5), inset 0 0 0 1.5px rgba(196, 160, 255, 0.9); }
-    50% { box-shadow: 0 0 26px rgba(179, 136, 255, 0.95), 0 0 10px rgba(255, 255, 255, 0.4), inset 0 1px 0 rgba(240, 232, 255, 0.75), inset 0 0 0 1.5px rgba(225, 210, 255, 1); }
-  }
-  @keyframes name-glow-1 {
-    0%, 100% { text-shadow: 0 1px 2px rgba(2, 4, 22, 0.95), 0 0 8px rgba(255, 79, 216, 0.7); }
-    50% { text-shadow: 0 1px 2px rgba(2, 4, 22, 0.95), 0 0 15px rgba(255, 79, 216, 1), 0 0 26px rgba(255, 255, 255, 0.55); }
-  }
-  @keyframes name-glow-2 {
-    0%, 100% { text-shadow: 0 1px 2px rgba(2, 4, 22, 0.95), 0 0 7px rgba(179, 136, 255, 0.65); }
-    50% { text-shadow: 0 1px 2px rgba(2, 4, 22, 0.95), 0 0 12px rgba(179, 136, 255, 0.95), 0 0 18px rgba(255, 255, 255, 0.35); }
-  }
-  @keyframes name-glow-3 {
-    0%, 100% { text-shadow: 0 1px 2px rgba(2, 4, 22, 0.95), 0 0 5px rgba(102, 234, 255, 0.5); }
-    50% { text-shadow: 0 1px 2px rgba(2, 4, 22, 0.95), 0 0 9px rgba(102, 234, 255, 0.85); }
-  }
-  @keyframes badge-glow-3 {
-    0%, 100% { box-shadow: 0 0 16px rgba(0, 229, 255, 0.7), inset 0 1px 0 rgba(200, 246, 255, 0.55), inset 0 0 0 1.5px rgba(102, 234, 255, 0.9); }
-    50% { box-shadow: 0 0 24px rgba(102, 234, 255, 0.95), 0 0 9px rgba(255, 255, 255, 0.35), inset 0 1px 0 rgba(225, 250, 255, 0.75), inset 0 0 0 1.5px rgba(160, 240, 255, 1); }
-  }
-  @keyframes rank-gradient-flow {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 200% 50%; }
-  }
+  @keyframes badge-sparkle { 0%, 100% { opacity: 0; transform: scale(0.15) rotate(0deg); } 50% { opacity: 1; transform: scale(1.3) rotate(110deg); } }
+  @keyframes badge-glow-1 { 0%, 100% { box-shadow: 0 0 20px rgba(255, 47, 203, 0.78), inset 0 1px 0 rgba(255, 224, 250, 0.55), inset 0 0 0 1.5px rgba(255, 140, 236, 0.92); } 50% { box-shadow: 0 0 34px rgba(255, 79, 216, 1), 0 0 18px rgba(255, 255, 255, 0.55), inset 0 1px 0 rgba(255, 240, 252, 0.8), inset 0 0 0 1.5px rgba(255, 200, 248, 1); } }
+  @keyframes badge-glow-2 { 0%, 100% { box-shadow: 0 0 16px rgba(124, 60, 255, 0.72), inset 0 1px 0 rgba(230, 220, 255, 0.5), inset 0 0 0 1.5px rgba(196, 160, 255, 0.9); } 50% { box-shadow: 0 0 26px rgba(179, 136, 255, 0.95), 0 0 10px rgba(255, 255, 255, 0.4), inset 0 1px 0 rgba(240, 232, 255, 0.75), inset 0 0 0 1.5px rgba(225, 210, 255, 1); } }
+  @keyframes badge-glow-3 { 0%, 100% { box-shadow: 0 0 16px rgba(0, 229, 255, 0.7), inset 0 1px 0 rgba(200, 246, 255, 0.55), inset 0 0 0 1.5px rgba(102, 234, 255, 0.9); } 50% { box-shadow: 0 0 24px rgba(102, 234, 255, 0.95), 0 0 9px rgba(255, 255, 255, 0.35), inset 0 1px 0 rgba(225, 250, 255, 0.75), inset 0 0 0 1.5px rgba(160, 240, 255, 1); } }
+  @keyframes name-glow-1 { 0%, 100% { text-shadow: 0 1px 2px rgba(2, 4, 22, 0.95), 0 0 8px rgba(255, 79, 216, 0.7); } 50% { text-shadow: 0 1px 2px rgba(2, 4, 22, 0.95), 0 0 15px rgba(255, 79, 216, 1), 0 0 26px rgba(255, 255, 255, 0.55); } }
+  @keyframes name-glow-2 { 0%, 100% { text-shadow: 0 1px 2px rgba(2, 4, 22, 0.95), 0 0 7px rgba(179, 136, 255, 0.65); } 50% { text-shadow: 0 1px 2px rgba(2, 4, 22, 0.95), 0 0 12px rgba(179, 136, 255, 0.95), 0 0 18px rgba(255, 255, 255, 0.35); } }
+  @keyframes name-glow-3 { 0%, 100% { text-shadow: 0 1px 2px rgba(2, 4, 22, 0.95), 0 0 5px rgba(102, 234, 255, 0.5); } 50% { text-shadow: 0 1px 2px rgba(2, 4, 22, 0.95), 0 0 9px rgba(102, 234, 255, 0.85); } }
+  @keyframes rank-gradient-flow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
   .lb-row .who { flex: 1 1 auto; min-width: 0; }
   .lb-row .name-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .lb-row .name-wrap { position: relative; display: flex; align-items: center; flex: 0 1 auto; min-width: 0; max-width: 100%; }
   .lb-row .name-row .name { flex: 0 1 auto; min-width: 0; }
   .royal-tag {
     flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
-    font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 10px; letter-spacing: 1.1px; text-transform: uppercase;
+    font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 9.5px; letter-spacing: 1.1px; text-transform: uppercase;
     padding: 3px 8px; border-radius: 999px; white-space: nowrap;
     background: linear-gradient(90deg, rgba(102, 234, 255, 0.20), rgba(145, 70, 255, 0.26) 50%, rgba(255, 79, 216, 0.22));
-    border: 1px solid rgba(177, 124, 255, 0.75);
-    color: #D2B8FF;
+    border: 1px solid rgba(177, 124, 255, 0.75); color: #D2B8FF;
   }
-  .royal-note {
-    margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(102, 234, 255, 0.30);
-    font-size: 13.5px; line-height: 1.55; color: #B8A8FF;
-  }
+  .royal-tag .tag-rose { width: 12px; height: 12px; display: block; flex: 0 0 auto; color: #FF8FF8; }
+  .royal-note { margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(102, 234, 255, 0.3); font-size: 13.5px; line-height: 1.6; color: #B8A8FF; text-align: center; }
   .royal-note b { color: #ff5cdc; font-weight: 800; }
-  .lb-row .name { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 19px; letter-spacing: 0.2px; color: #9FF3FF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 3px rgba(2, 8, 28, 0.65); }
+  .lb-row .name { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: 0.2px; color: #9FF3FF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 3px rgba(2, 8, 28, 0.65); }
   .lb-row.r1 .name { font-weight: 900; color: #FF5CDC; text-shadow: 0 1px 2px rgba(2, 4, 22, 0.95); animation: name-glow-1 1.5s ease-in-out infinite; }
   .lb-row.r2 .name { font-weight: 900; color: #B388FF; text-shadow: 0 1px 2px rgba(2, 4, 22, 0.95); animation: name-glow-2 2.1s ease-in-out infinite; }
   .lb-row.r3 .name { font-weight: 900; color: #66EAFF; text-shadow: 0 1px 2px rgba(2, 4, 22, 0.95); animation: name-glow-3 2.9s ease-in-out infinite; }
-  /* 4th-6th: 3-color gradient names (sky -> cyan -> periwinkle) to set them apart from 3rd */
   .lb-row:not(.r1):not(.r2):not(.r3) .name {
     background-image: linear-gradient(90deg, #5FE0FF 0%, #9F8CFF 50%, #FF5CDC 100%);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent; color: transparent;
-    text-shadow: none;
-    filter: drop-shadow(0 1px 1px rgba(4, 8, 26, 0.90));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+    text-shadow: none; filter: drop-shadow(0 1px 1px rgba(4, 8, 26, 0.9));
   }
-  .lb-row .sub { font-family: 'Raleway', sans-serif; font-weight: 600; font-size: 13.5px; color: #C2A0FF; margin-top: 3px; line-height: 1.4; }
-  .lb-row .pts { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 22px; white-space: nowrap; color: #66EAFF; text-shadow: 0 1px 2px rgba(2, 4, 22, 0.9); flex: 0 0 auto; }
-  /* Podium point colors match their name colors: 1st magenta, 2nd purple, 3rd cyan */
-  .lb-row.r1 .pts { color: #FF5CDC; text-shadow: 0 1px 2px rgba(2, 4, 22, 0.95); }
-  .lb-row.r2 .pts { color: #B388FF; text-shadow: 0 1px 2px rgba(2, 4, 22, 0.95); }
-  .lb-row.r3 .pts { color: #66EAFF; text-shadow: 0 1px 2px rgba(2, 4, 22, 0.95); }
-  .lb-row .pts span { font-size: 11px; letter-spacing: 1.2px; color: #B7A6FF; font-weight: 800; margin-left: 5px; }
-  .empty { color: #9FC8FF; font-size: 15px; padding: 10px 4px 4px; line-height: 1.5; }
+  .lb-row .sub { font-family: 'Raleway', sans-serif; font-weight: 600; font-size: 12.5px; color: #C2A0FF; margin-top: 3px; line-height: 1.4; }
+  .lb-row .pts { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 21px; white-space: nowrap; color: #66EAFF; text-shadow: 0 1px 2px rgba(2, 4, 22, 0.9); flex: 0 0 auto; }
+  .lb-row.r1 .pts { color: #FF5CDC; }
+  .lb-row.r2 .pts { color: #B388FF; }
+  .lb-row.r3 .pts { color: #66EAFF; }
+  .lb-row .sub .act-ico { width: 14px; height: 14px; vertical-align: -2px; margin-right: 3px; }
+  .lb-row .sub .sep { color: #B07CFF; font-weight: 800; }
+  .empty { color: #9FC8FF; font-size: 15px; padding: 10px 4px 4px; line-height: 1.5; text-align: center; }
 
-  /* rules */
-  .rule { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; border-bottom: 1px dashed rgba(102, 234, 255, 0.16); }
-  .rule:last-child { border-bottom: none; }
-  .rule .ico { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 17px; background: linear-gradient(135deg, rgba(102, 234, 255, 0.10), rgba(255, 79, 216, 0.10)); border: 1px solid rgba(160, 170, 255, 0.18); transition: transform 0.25s ease, box-shadow 0.25s ease; }
-  .rule:hover .ico { transform: scale(1.08) rotate(-3deg); }
-  .rule .ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.05; stroke-linecap: round; stroke-linejoin: round; }
-  .ico.cyan { color: #2EECFF; background: linear-gradient(145deg, rgba(0, 180, 230, 0.24), rgba(6, 14, 40, 0.55)); border-color: rgba(46, 236, 255, 0.55); box-shadow: 0 0 4px rgba(46, 236, 255, 0.14), inset 0 0 6px rgba(0, 208, 255, 0.06); }
-  .ico.purple { color: #B07CFF; background: linear-gradient(145deg, rgba(145, 70, 255, 0.30), rgba(10, 10, 40, 0.55)); border-color: rgba(172, 92, 255, 0.58); box-shadow: 0 0 4px rgba(145, 70, 255, 0.16), inset 0 0 6px rgba(145, 70, 255, 0.07); }
-  .ico.magenta { color: #FF5CDC; background: linear-gradient(145deg, rgba(255, 60, 215, 0.26), rgba(22, 8, 40, 0.55)); border-color: rgba(255, 72, 236, 0.55); box-shadow: 0 0 4px rgba(255, 72, 236, 0.14), inset 0 0 6px rgba(255, 72, 236, 0.06); }
-  .rule .ico svg * { vector-effect: non-scaling-stroke; }
-  .rule .body { flex: 1 1 auto; }
-  .rule .title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 15.5px; background: linear-gradient(90deg, #00E5FF 0%, #3F8BFF 34%, #A64DFF 68%, #FF2FCB 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-  .rule .desc { font-size: 13.5px; color: #A9C4FF; margin-top: 2px; line-height: 1.45; }
-  .rule .val { font-family: 'Montserrat', sans-serif; font-weight: 900; color: var(--pink); font-size: 15px; white-space: nowrap; padding-top: 1px; }
-  .rule .val small { display: block; font-weight: 700; font-size: 10px; letter-spacing: 1.5px; color: #B388FF; text-align: right; margin-top: 2px; }
-  /* Tier color scale: T1 blue/cyan, T2 purple, T3 magenta */
-  .t1 { color: #66EAFF; }
-  .t2 { color: #B388FF; }
-  .t3 { color: #FF5CDC; }
-  .rule .desc .t1, .rule .desc .t2, .rule .desc .t3 { font-weight: 800; }
-  .val.tiers .trow { display: flex; justify-content: flex-end; align-items: baseline; gap: 6px; line-height: 1.28; }
-  .val.tiers .trow .tlab { font-size: 10px; font-weight: 900; letter-spacing: 1px; }
-  .comeback { margin-top: 14px; padding: 12px 14px; border-radius: 14px; font-size: 13.5px; line-height: 1.55; color: #B388FF; background: linear-gradient(90deg, rgba(0, 180, 255, 0.16), rgba(140, 60, 255, 0.16)); border: 1px solid rgba(0, 229, 255, 0.45); }
-  .comeback code { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--cyan); background: rgba(6, 16, 40, 0.5); padding: 1px 6px; border-radius: 6px; }
-
-  /* check your roses */
-  .checker { display: flex; gap: 8px; margin-bottom: 10px; }
-  .checker input {
-    flex: 1 1 auto; min-width: 0; padding: 11px 13px; border-radius: 12px; outline: none;
-    background: rgba(4, 6, 24, 0.88); border: 1.5px solid rgba(0, 229, 255, 0.60); color: #66EAFF;
-    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px;
+  /* ---------- recent activity ---------- */
+  .feed-item {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 10px; row-gap: 1px;
+    padding: 9px 11px; margin-bottom: 7px; border-radius: 12px;
+    background: rgba(6, 9, 30, 0.38); border: 1px solid rgba(160, 170, 255, 0.12);
   }
-  .checker input::placeholder { color: #8C8CFF; opacity: 1; }
-  .checker input:focus { border-color: #FF3BD4; box-shadow: 0 0 16px rgba(255, 47, 203, 0.45); }
-  .checker button {
-    padding: 11px 16px; border-radius: 12px; border: none; cursor: pointer;
-    font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #081026;
-    background: linear-gradient(135deg, #00E5FF 0%, #2F7BFF 34%, #8C3BFF 66%, #FF2FCB 100%);
-    box-shadow: 0 4px 0 rgba(70, 20, 130, 0.75), 0 0 0 1px rgba(0, 240, 255, 0.45);
-  }
-  .checker button:hover { filter: brightness(1.12); }
-  .check-result { font-size: 15px; line-height: 1.55; min-height: 20px; color: #B8C2FF; }
-  .check-result .big { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 26px; color: #66EAFF; }
-  .check-result .muted { color: #B388FF; }
-  .check-result b { color: #66EAFF; }
-
-  /* recent activity */
-  .feed { margin-top: 22px; }
-  .feed-item { display: flex; align-items: center; gap: 12px; padding: 9px 4px; border-bottom: 1px dashed rgba(255, 255, 255, 0.07); font-size: 14.5px; }
-  .feed-item:last-child { border-bottom: none; }
-  .feed-item .pts { font-family: 'Montserrat', sans-serif; font-weight: 900; color: var(--pink); white-space: nowrap; }
-  .feed-item .who { font-weight: 700; color: var(--frost-lav); }
-  .feed-item .what { color: #B8A8FF; flex: 1 1 auto; }
-  .feed-item .when { color: #A88CFF; font-size: 11.5px; white-space: nowrap; }
-
-  /* themed activity icons (replaces off-theme emoji everywhere on the site) */
-  .act-ico {
-    width: 15px; height: 15px; flex: 0 0 15px; display: inline-block;
-    vertical-align: -3px; margin-right: 4px;
-    fill: none; stroke: currentColor; stroke-width: 2.05; stroke-linecap: round; stroke-linejoin: round;
-    filter: drop-shadow(0 1px 1px rgba(4, 8, 26, 0.90));
-    opacity: 0.95;
-  }
+  .feed-item:last-child { margin-bottom: 0; }
+  .feed-item .pts { grid-column: 1; grid-row: 1; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 14px; color: var(--pink); white-space: nowrap; min-width: 58px; }
+  .feed-item .who { grid-column: 2; grid-row: 1; font-weight: 700; font-size: 14px; color: var(--frost-lav); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .feed-item .when { grid-column: 3; grid-row: 1; color: #A88CFF; font-size: 11px; white-space: nowrap; }
+  .feed-item .what { grid-column: 2 / -1; grid-row: 2; color: #B8A8FF; font-size: 12.5px; line-height: 1.4; }
+  .act-ico { width: 15px; height: 15px; flex: 0 0 15px; display: inline-block; vertical-align: -3px; margin-right: 4px; fill: none; stroke: currentColor; stroke-width: 2.05; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 1px rgba(4, 8, 26, 0.9)); opacity: 0.95; }
   .act-ico.cyan { color: #2EECFF; }
   .act-ico.purple { color: #B07CFF; }
   .act-ico.magenta { color: #FF5CDC; }
-  .lb-row .sub .act-ico { width: 14px; height: 14px; vertical-align: -2px; margin-right: 3px; }
-  .lb-row .sub .sep { color: #B07CFF; font-weight: 800; }
   .feed-item .what .act-ico { vertical-align: -3px; margin-right: 5px; }
-  .check-result .act-ico { width: 14px; height: 14px; vertical-align: -2px; margin-right: 3px; }
-  .check-result .sep { color: #8FA8FF; font-weight: 800; }
-  /* Tier tokens in activity lines (e.g. "New T2 sub", "Gifted 5 T3 subs") */
+  .sep { color: #8FA8FF; }
   .tt { font-weight: 800; }
   .tt.t1 { color: #66EAFF; }
   .tt.t2 { color: #B388FF; }
   .tt.t3 { color: #FF5CDC; }
 
-  .lore-card { margin-top: 22px; }
-  .lore-card p { color: var(--dim); font-size: 15px; line-height: 1.75; margin-bottom: 10px; letter-spacing: 0.2px; }
-  .lore-card p:last-child { margin-bottom: 0; }
-  .lore-card b { color: #ff6fe0; font-weight: 800; }
-  .lore-card .hl {
-    font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13px;
-    background: linear-gradient(90deg, #00E5FF 0%, #3F8BFF 28%, #A64DFF 62%, #FF3BD4 90%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+  /* ---------- how to earn ---------- */
+  .earn-card { margin-top: 22px; }
+  .earn-card .comeback { margin-top: 18px; }
+  .comeback { padding: 13px 16px; border-radius: 14px; font-size: 13.8px; line-height: 1.6; color: #B9A8FF; background: linear-gradient(90deg, rgba(0, 180, 255, 0.16), rgba(140, 60, 255, 0.16)); border: 1px solid rgba(0, 229, 255, 0.45); }
+  .comeback code { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--cyan); background: rgba(6, 16, 40, 0.5); padding: 1px 6px; border-radius: 6px; }
+  .important-note {
+    margin: 0 0 20px; padding: 15px 18px; border-radius: 16px; font-size: 14px; line-height: 1.6; color: #C9B6FF;
+    border: 1.5px solid rgba(255, 59, 212, 0.6);
+    background: linear-gradient(90deg, rgba(255, 47, 203, 0.2), rgba(145, 70, 255, 0.18));
+    box-shadow: 0 0 22px rgba(255, 47, 203, 0.18);
   }
+  .important-note .imp-title { display: block; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: 0.4px; margin-bottom: 5px; }
+  .important-note .imp-title .a { color: #FF4FD8; }
+  .important-note .imp-title .b { color: #66EAFF; }
+  .important-note b { color: #FF8AE8; }
+  .earn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+  .group-label {
+    display: flex; align-items: center; justify-content: center; gap: 9px; margin-bottom: 12px;
+    font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 2.2px; text-transform: uppercase; color: #B9C8FF;
+  }
+  .group-label::before, .group-label::after { content: ''; flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(102, 234, 255, 0.35)); }
+  .group-label::after { background: linear-gradient(90deg, rgba(102, 234, 255, 0.35), transparent); }
+  .rule {
+    display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 12px; align-items: center;
+    padding: 10px 12px; margin-bottom: 8px; border-radius: 14px;
+    background: rgba(6, 9, 30, 0.45); border: 1px solid rgba(160, 170, 255, 0.14);
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .rule:last-child { margin-bottom: 0; }
+  .rule:hover { border-color: rgba(102, 234, 255, 0.45); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(2, 4, 22, 0.4); }
+  .rule.highlight { border: 1.5px solid rgba(255, 59, 212, 0.55); background: rgba(255, 47, 203, 0.1); }
+  .rule .ico { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; transition: transform 0.25s ease; }
+  .rule:hover .ico { transform: scale(1.08) rotate(-3deg); }
+  .rule .ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.05; stroke-linecap: round; stroke-linejoin: round; }
+  .rule .ico svg * { vector-effect: non-scaling-stroke; }
+  .ico.cyan { color: #2EECFF; background: linear-gradient(145deg, rgba(0, 180, 230, 0.24), rgba(6, 14, 40, 0.55)); border: 1px solid rgba(46, 236, 255, 0.55); }
+  .ico.purple { color: #B07CFF; background: linear-gradient(145deg, rgba(145, 70, 255, 0.3), rgba(10, 10, 40, 0.55)); border: 1px solid rgba(172, 92, 255, 0.58); }
+  .ico.magenta { color: #FF5CDC; background: linear-gradient(145deg, rgba(255, 60, 215, 0.26), rgba(22, 8, 40, 0.55)); border: 1px solid rgba(255, 72, 236, 0.55); }
+  .rule .body { flex: 1 1 auto; min-width: 0; }
+  .rule .title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 14.5px; line-height: 1.3; background: linear-gradient(90deg, #00E5FF 0%, #3F8BFF 34%, #A64DFF 68%, #FF2FCB 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  .rule .title .chat-req { color: #FF5CDC; font-size: 11px; letter-spacing: 0.3px; -webkit-text-fill-color: #FF5CDC; }
+  .rule .desc { font-size: 13.2px; color: #A9C4FF; margin-top: 2px; line-height: 1.5; }
+  .rule .val { font-family: 'Montserrat', sans-serif; font-weight: 900; color: var(--pink); font-size: 15px; white-space: nowrap; text-align: right; }
+  .rule .val small { display: block; font-weight: 700; font-size: 9.5px; letter-spacing: 1.3px; color: #B388FF; text-align: right; margin-top: 2px; }
+  .t1 { color: #66EAFF; }
+  .t2 { color: #B388FF; }
+  .t3 { color: #FF5CDC; }
+  .rule .desc .t1, .rule .desc .t2, .rule .desc .t3 { font-weight: 800; }
+  .val.tiers .trow { display: flex; justify-content: flex-end; align-items: baseline; gap: 6px; line-height: 1.3; }
+  .val.tiers .trow .tlab { font-size: 9.5px; font-weight: 900; letter-spacing: 1px; }
 
-  .horde-inline { height: 1.05em; width: auto; vertical-align: -0.16em; display: inline-block; margin: 0 2px; filter: drop-shadow(0 1px 1px rgba(4, 8, 26, 0.90)); }
-  .footer { text-align: center; margin-top: 28px; color: #A88CFF; font-size: 12.5px; letter-spacing: 0.4px; }
+  /* ---------- lore + footer ---------- */
+  .lore-card { max-width: 920px; margin: 22px auto 0; }
+  .lore-card p { color: var(--dim); font-size: 15px; line-height: 1.8; letter-spacing: 0.2px; text-align: center; }
+  .lore-card b { color: #ff6fe0; font-weight: 800; }
+  .lore-card .hl { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13px; background: linear-gradient(90deg, #00E5FF 0%, #3F8BFF 28%, #A64DFF 62%, #FF3BD4 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .footer { text-align: center; margin-top: 28px; color: #A88CFF; font-size: 12.5px; letter-spacing: 0.4px; line-height: 1.7; }
   .footer b { background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: 'Montserrat', sans-serif; }
 
-  @media (max-width: 860px) {
-    .grid { grid-template-columns: 1fr; }
+  /* ---------- responsive ---------- */
+  @media (max-width: 920px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .earn-grid { grid-template-columns: 1fr; gap: 18px; }
   }
-  /* Regular badges (4th+): rose + number card in signature cyan → purple → magenta gradient */
-  .lb-row:not(.r1):not(.r2):not(.r3) .rank {
-    width: auto; min-width: 58px; height: 38px; flex: 0 0 auto; gap: 5px; padding: 0 11px 0 7px; border-radius: 999px;
-    position: relative; border: 2px solid transparent; overflow: visible;
-    background:
-      linear-gradient(180deg, #0a1660 0%, #070d3c 100%) padding-box,
-      linear-gradient(135deg, #00E5FF 0%, #5FE0FF 16%, #7A5CFF 46%, #B07CFF 66%, #FF2FCB 100%) border-box;
-    box-shadow: 0 0 12px rgba(102, 170, 255, 0.35), inset 0 1px 0 rgba(160, 200, 255, 0.25);
-  }
-  .lb-row:not(.r1):not(.r2):not(.r3) .rank .rank-rose {
-    width: 22px; height: 22px; display: block; flex: 0 0 auto; position: relative; z-index: 1;
-    filter: drop-shadow(0 0 4px rgba(159, 140, 255, 0.7));
-  }
-  .lb-row:not(.r1):not(.r2):not(.r3) .rank .num {
-    position: relative; z-index: 1; display: inline-block; padding: 0;
-    background-image: linear-gradient(135deg, #5FE0FF 0%, #9F8CFF 50%, #FF5CDC 100%);
-    background-size: 200% 100%;
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent; color: transparent;
-    filter: drop-shadow(0 1px 1px rgba(4, 8, 26, 0.9));
-    font-size: 19px; font-weight: 900; line-height: 1;
-    animation: rank-gradient-flow 4s linear infinite;
+  @media (max-width: 600px) {
+    body { padding: 24px 12px 50px; }
+    .card { padding: 20px 14px 18px; border-radius: 18px; }
+    .hero-title { gap: 8px; }
+    .hero-rose { width: 24px; height: 24px; }
+    .hero-title h1 { letter-spacing: 1px; font-size: clamp(28px, 9.4vw, 42px); }
+    .kicker { letter-spacing: 2px; font-size: 10px; gap: 6px; }
+    .section-title { font-size: 11.5px; letter-spacing: 1.1px; gap: 6px; max-width: 100%; }
+    .section-title .title-text { white-space: normal; line-height: 1.3; }
+    .section-title .rose-ico { width: 14px; height: 14px; }
+    .group-label { font-size: 10.5px; letter-spacing: 1.6px; gap: 6px; }
+    .checker { flex-direction: column; }
+    .checker button { width: 100%; }
+    .lb-row { padding: 9px 9px; gap: 8px; border-radius: 12px; }
+    .lb-row .rank, .lb-row:not(.r1):not(.r2):not(.r3) .rank { min-width: 0; height: 34px; padding: 0 8px 0 6px; gap: 4px; }
+    .lb-row.r1 .rank, .lb-row.r2 .rank, .lb-row.r3 .rank { min-width: 0; height: 34px; padding: 0 8px 0 6px; gap: 4px; }
+    .lb-row.r1 .rank .rank-rose { width: 18px; height: 18px; }
+    .lb-row.r2 .rank .rank-rose, .lb-row:not(.r1):not(.r2):not(.r3) .rank .rank-rose { width: 17px; height: 17px; }
+    .lb-row.r3 .rank .rank-rose { width: 16px; height: 16px; }
+    .lb-row .rank .num, .lb-row.r1 .rank .num, .lb-row.r2 .rank .num { font-size: 16px; }
+    .lb-row.r3 .rank .num { font-size: 15px; }
+    .lb-row .name-row { flex-wrap: wrap; row-gap: 3px; gap: 5px; }
+    .lb-row .name { font-size: 14.5px; }
+    .lb-row .pts { font-size: 15.5px; }
+    .lb-row .sub { font-size: 11px; }
+    .royal-tag { font-size: 8px; padding: 2px 6px; letter-spacing: 0.6px; }
+    .royal-tag .tag-rose { width: 10px; height: 10px; }
+    .rule { grid-template-columns: 34px minmax(0, 1fr); gap: 5px 10px; padding: 10px 10px; }
+    .rule .ico { width: 34px; height: 34px; }
+    .rule .val { grid-column: 2; text-align: left; padding-top: 2px; }
+    .rule .val small { text-align: left; }
+    .val.tiers .trow { justify-content: flex-start; }
+    .feed-item { padding: 8px 9px; }
+    .feed-item .what { font-size: 12px; }
   }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="rose" viewBox="0 0 24 24"><path fill="currentColor" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></symbol>
+</svg>
+
 <main class="shell">
-  <header>
-    <div class="kicker"><svg class="rose-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></svg> The TamiRoseTalks rose garden game <svg class="rose-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></svg></div>
-    <h1>Royal Rose Garden</h1>
-    <p class="tag">The roses are counting every petal. <b>Sub, gift, streak, tip, cheer, raid</b> — everything makes the garden bloom.</p>
-    <p class="lore"><img class="horde-inline" src="horde-icon.png" alt=""> By decree of the elements, <b>Thrall</b> (Azerothian Jesus) and the Banshee Queen <b>Sylvanas</b>, every rose in the garden strengthens the Horde of <b>Azeroth</b> — and the shaman life. <b>For the Horde!</b> <img class="horde-inline" src="horde-icon.png" alt=""></p>
+  <header class="hero">
+    <div class="kicker"><svg class="rose-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg> The TamiRoseTalks rose garden game <svg class="rose-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg></div>
+    <div class="hero-title">
+      <svg class="hero-rose" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg>
+      <h1>Royal Rose Garden</h1>
+      <svg class="hero-rose" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg>
+    </div>
+    <p class="tag">The roses are counting every petal. <b>Sub, gift, streak, tip, cheer, raid</b> - everything makes the garden bloom.</p>
+    <p class="lore"><img class="horde-inline" src="horde-icon.png" alt=""> By decree of the elements, <b>Thrall</b> (Azerothian Jesus) and the Banshee Queen <b>Sylvanas</b>, every rose in the garden strengthens the Horde of <b>Azeroth</b> - and the shaman life. <b>For the Horde!</b> <img class="horde-inline" src="horde-icon.png" alt=""></p>
   </header>
 
-  <div class="grid">
-    <div>
-      <section class="card">
-        <h2><svg class="rose-ico horde" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></svg>Royal Roses<small id="updated"></small></h2>
-        <div id="leaderboard"><div class="empty">Growing the garden…</div></div>
-        <div class="royal-note"><svg class="rose-ico rose-inline" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></svg> Top 3 become the <b>Royal Roses</b> - automatic VIP in chat, a rose badge on their messages &amp; a spot in the royal court. Long live the Garden!</div>
-      </section>
+  <div class="main-grid">
+    <section class="card">
+      <div class="section-head">
+        <h2 class="section-title"><svg class="rose-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg><span class="title-text">Royal Roses</span><svg class="rose-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg></h2>
+        <small id="updated" class="stat-pill"></small>
+      </div>
+      <div id="leaderboard"><div class="empty">Growing the garden.</div></div>
+      <div class="royal-note"><svg class="rose-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg> Top 3 become the <b>Royal Roses</b> - automatic VIP in chat, a rose badge on their messages &amp; a spot in the royal court. Long live the Garden!</div>
+    </section>
 
-      <section class="card feed">
-        <h2><svg class="rose-ico horde" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></svg>Recent Blooms</h2>
-        <div id="recent"><div class="empty">No roses planted yet — be the first bloom in the garden!</div></div>
-      </section>
-    </div>
-
-    <div>
-      <section class="card">
-        <h2><svg class="rose-ico horde" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></svg>Check your Roses</h2>
+    <div class="side-stack">
+      <section class="card check-card">
+        <div class="section-head">
+          <h2 class="section-title"><svg class="rose-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg><span class="title-text">Check your Roses</span><svg class="rose-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg></h2>
+        </div>
         <div class="checker">
-          <input id="who" type="text" maxlength="40" placeholder="Twitch name…" autocomplete="off" spellcheck="false">
+          <input id="who" type="text" maxlength="40" placeholder="Twitch name." autocomplete="off" spellcheck="false">
           <button id="check-btn" type="button">Check</button>
         </div>
         <div id="check-result" class="check-result"><span class="muted">Type a Twitch name (or say <code>!rose</code> in chat) to see your points.</span></div>
       </section>
 
-      <section class="card" style="margin-top:22px">
-        <h2><svg class="rose-ico horde" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></svg>How to earn Roses</h2>
-        <div id="watch-chat" class="comeback" style="margin-top:0;margin-bottom:14px;border:2px solid #FF3BD4;background:linear-gradient(90deg, rgba(255,47,203,0.22), rgba(145,70,255,0.20));box-shadow:0 0 18px rgba(255,47,203,0.25);">
-          <b style="font-size:15px;letter-spacing:0.5px;"><span style="color:#FF4FD8;">IMPORTANT</span><span style="color:#66EAFF;"> - WATCH-TIME ROSES: CHAT EVERY 15 MINUTES!</span></b><br>
-          Twitch doesn’t show who’s silently lurking, so <b>watch-time Roses only count when you chat</b>. To keep earning watch Roses, <b>send at least one chat message every 15 minutes</b> while Tami is live. If you go quiet for 15+ minutes, your watch streak pauses until you chat again. <b>Talk in chat = get Roses. Stay silent = no watch Roses.</b>
+      <section class="card feed">
+        <div class="section-head">
+          <h2 class="section-title"><svg class="rose-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg><span class="title-text">Recent Blooms</span><svg class="rose-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg></h2>
         </div>
-        <div class="rule"><div class="ico cyan"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.7 12 20 12 20z"/></svg></div><div class="body"><div class="title">Follow the stream</div><div class="desc">First rose is on the house - welcome to the garden of Azeroth, champion!</div></div><div class="val">500<small>ROSES</small></div></div>
-        <div class="rule"><div class="ico purple"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg></div><div class="body"><div class="title">Subscribe</div><div class="desc">Pledge your blade to the Horde — <span class="t1">T1</span> / <span class="t2">T2</span> / <span class="t3">T3</span>. Higher tiers scale much bigger.</div></div><div class="val tiers"><div class="trow t1"><span class="tlab">T1</span>500</div><div class="trow t2"><span class="tlab">T2</span>1,500</div><div class="trow t3"><span class="tlab">T3</span>3,000</div><small>ROSES</small></div></div>
-        <div class="rule"><div class="ico magenta"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 4.5 6 5 9 0-3 5-4 5-9M7 21c0-5 4.5-6 5-9 0 3 5 4 5 9"/></svg></div><div class="body"><div class="title">Keep that streak alive (resub)</div><div class="desc">Every month standing with Thrall and Sylvanas adds a little more sweetness — base scales with <span class="t1">T1</span> / <span class="t2">T2</span> / <span class="t3">T3</span>, plus 75 per extra month.</div></div><div class="val">base + 75/mo<small>PER MONTH</small></div></div>
-        <div class="rule"><div class="ico cyan"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18v3.5H3zM12 9v11M12 9c-1.5-4-5.5-3-4.5 0M12 9c1.5-4 5.5-3 4.5 0"/></svg></div><div class="body"><div class="title">Gift subs</div><div class="desc">Share the spoils of Azeroth — per gifted sub: <span class="t1">T1</span> / <span class="t2">T2</span> / <span class="t3">T3</span>. The more you gift, the bigger the bouquet.</div></div><div class="val tiers"><div class="trow t1"><span class="tlab">T1</span>400</div><div class="trow t2"><span class="tlab">T2</span>1,000</div><div class="trow t3"><span class="tlab">T3</span>2,000</div><small>EACH</small></div></div>
-<div class="rule" style="border:1.5px solid rgba(255,59,212,0.55); background:rgba(255,47,203,0.10); border-radius:14px; padding:10px 10px; margin:4px 0;"><div class="ico purple"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></div><div class="body"><div class="title">Watch time streak <span style="color:#FF5CDC;font-size:12px;">(CHAT REQUIRED)</span></div><div class="desc">Hang out with Sylvanas - every minute watched earns roses &#215; the days in a row you watch (day 1 = &#215;1, day 2 = &#215;2, day 3 = &#215;3 ...). Subs get a +0.5 bonus! <b style="color:#FF8AE8;">Important: you must send at least 1 chat message every 15 minutes while live to count as “watching.” Silent lurking does NOT earn watch Roses.</b></div></div><div class="val">1 &#215; day streak<small>PER MIN / SUBS +0.5</small></div></div>
-        <div class="rule"><div class="ico magenta"><svg viewBox="0 0 24 24"><path d="M4 8.5h12.5v5.8a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16.5 10h1.8a3 3 0 0 1 0 6h-1.8M8 3c0 1.4 1 1.9 1 3.3M12 3c0 1.4 1 1.9 1 3.3M3 21h15"/></svg></div><div class="body"><div class="title">Ko-fi tip</div><div class="desc">Toss a coin into the Horde war chest — every dollar tipped through Ko-fi.</div></div><div class="val">250 per $1<small>ROSES</small></div></div>
-        <div class="rule"><div class="ico cyan"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.2 7.3 7.3 2.2-7.3 2.2L12 21.5l-2.2-7.3L2.5 12l7.3-2.2z"/></svg></div><div class="body"><div class="title">Cheer bits</div><div class="desc">Every bit beats the Horde war drums louder — and counts!</div></div><div class="val">1 per bit<small>ROSES</small></div></div>
-        <div class="rule"><div class="ico purple"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.2 4L17 12H5"/><circle cx="18.5" cy="19" r="1.5"/></svg></div><div class="body"><div class="title">Raid the stream</div><div class="desc">Bring the whole Horde with you — Lok'tar ogar! For the Horde!</div></div><div class="val">5 per viewer<small>ROSES</small></div></div>
-        <div class="rule"><div class="ico magenta"><svg viewBox="0 0 24 24"><path d="M12 13.5s-4-2.4-4-5.1A2.3 2.3 0 0 1 12 6.9a2.3 2.3 0 0 1 4 1.5c0 2.7-4 5.1-4 5.1z"/><path d="M3 15c1.5 4 5 6 9 6s7.5-2 9-6"/></svg></div><div class="body"><div class="title">Charity donation</div><div class="desc">Generosity in the name of Azeroth gets extra roses.</div></div><div class="val">150 per $1<small>ROSES</small></div></div>
-        <div class="rule"><div class="ico cyan"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M5 16h14"/></svg></div><div class="body"><div class="title">Join the Discord</div><div class="desc">Join the Royal Rose Garden Discord and say hi — one-time welcome rose. <a href="https://discord.gg/getEST" target="_blank" rel="noopener">discord.gg/getEST</a></div></div><div class="val">2,500<small>ONCE</small></div></div>
-        <div class="rule"><div class="ico purple"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div><div class="body"><div class="title">Discord text post</div><div class="desc">Chat with the garden in Discord — per text post.</div></div><div class="val">10<small>PER POST</small></div></div>
-        <div class="rule"><div class="ico magenta"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-4-4 3-3-2-6 5"/></svg></div><div class="body"><div class="title">Discord picture post</div><div class="desc">Share art, clips, or screenshots in Discord — per picture.</div></div><div class="val">50<small>PER PIC</small></div></div>
-        <div class="rule"><div class="ico cyan"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/></svg></div><div class="body"><div class="title">Discord voice chat</div><div class="desc">Hang out in voice with the Horde — per minute in voice chat (active in Discord chat within 15 min).</div></div><div class="val">5<small>PER MIN</small></div></div>
-        <div class="rule"><div class="ico magenta"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.2 7.3 7.3 2.2-7.3 2.2L12 21.5l-2.2-7.3L2.5 12l7.3-2.2z"/></svg></div><div class="body"><div class="title">Friday Guild Night</div><div class="desc">Every Friday night (6 PM–2 AM CT), all Discord activity Roses are doubled! <b>For the Horde!</b></div></div><div class="val">2x<small>ROSES</small></div></div>
-        <div class="rule"><div class="ico purple"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 3v4M17 5h4"/></svg></div><div class="body"><div class="title">Boost the Discord server</div><div class="desc">Nitro-boost the Royal Rose Garden server — 5,000 Roses per boost, plus 500 every month you keep it boosted!</div></div><div class="val">5,000<small>PER BOOST / +500 MONTHLY</small></div></div>
-        <div class="rule"><div class="ico cyan"><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 3v4M17 5h4"/></svg></div><div class="body"><div class="title">First Discord post of the day</div><div class="desc">Say hi to the garden — bonus for your first Discord post each day.</div></div><div class="val">+50<small>DAILY</small></div></div>
-        <div class="rule"><div class="ico purple"><svg viewBox="0 0 24 24"><path d="M12 2.5c2.8 2.9 4.2 5.4 4.2 8a4.2 4.2 0 0 1-8.4 0c0-1.4.5-2.7 1.5-4"/><path d="M12 21.5v-5"/></svg></div><div class="body"><div class="title">Discord daily streak</div><div class="desc">Be active in Discord on back-to-back days — +25 Roses per streak day, up to +250/day.</div></div><div class="val">+25/day<small>MAX 250</small></div></div>
-        <div class="comeback">Say <code>!rose</code> in chat anytime for your link &amp; check your rank here. <b>For watch-time Roses: chat at least once every 15 minutes while live</b> (lurking silently doesn’t count). Points never expire — bloom to the top of the garden in the name of the Horde! <img class="horde-inline" src="horde-icon.png" alt=""> <b>For the Horde!</b> <img class="horde-inline" src="horde-icon.png" alt=""></div>
+        <div id="recent"><div class="empty">No roses planted yet - be the first bloom in the garden!</div></div>
       </section>
     </div>
   </div>
 
-  <section class="card lore-card">
-    <h2><svg class="rose-ico horde" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></svg>The Gospel of the Shaman Life<svg class="rose-ico horde" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></svg></h2>
-    <p><span class="hl">In the beginning</span>, the elements were parched and the murlocs wandered without purpose. Then the ancestors sent Azeroth's greenest savior: <b>Thrall</b> — Son of Durotan, Warchief of the Horde and <span class="hl">Azerothian Jesus</span> — who taught the people to honor the elements, smash the unjust, and never skip second snack. And lo, the elements blessed the garden with a second coming: <b>TamiRoseTalks</b> — <span class="hl">Shaman of the Vibes</span>, Keeper of the Roses, and <span class="hl">co-Azerothian Jesus</span>. Two Jesuses, one Horde! Thus spake the ancestors: honor the elements, keep the streak alive, stop and smell the roses — and always, always, <span class="hl">"we love, loot(e) azeroth FOR THE HORDE!!"</span> <img class="horde-inline" src="horde-icon.png" alt=""></p>
+  <section class="card earn-card">
+    <div class="section-head">
+      <h2 class="section-title"><svg class="rose-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg><span class="title-text">How to earn Roses</span><svg class="rose-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg></h2>
+    </div>
+
+    <div id="watch-chat" class="important-note">
+      <b class="imp-title"><span class="a">IMPORTANT</span> <span class="b">- WATCH-TIME ROSES: CHAT EVERY 15 MINUTES!</span></b>
+      Twitch doesn't show who's silently lurking, so <b>watch-time Roses only count when you chat</b>. To keep earning watch Roses, <b>send at least one chat message every 15 minutes</b> while Tami is live. If you go quiet for 15+ minutes, your watch streak pauses until you chat again. <b>Talk in chat = get Roses. Stay silent = no watch Roses.</b>
+    </div>
+
+    <div class="earn-grid">
+      <div class="earn-group">
+        <div class="group-label"><svg class="rose-ico sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg><span>Twitch &amp; Stream</span><svg class="rose-ico sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg></div>
+
+        <div class="rule"><div class="ico cyan"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.7 12 20 12 20z"/></svg></div><div class="body"><div class="title">Follow the stream</div><div class="desc">First rose is on the house - welcome to the garden of Azeroth, champion!</div></div><div class="val">500<small>ROSES</small></div></div>
+
+        <div class="rule"><div class="ico purple"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg></div><div class="body"><div class="title">Subscribe</div><div class="desc">Pledge your blade to the Horde - <span class="t1">T1</span> / <span class="t2">T2</span> / <span class="t3">T3</span>. Higher tiers scale much bigger.</div></div><div class="val tiers"><div class="trow t1"><span class="tlab">T1</span>500</div><div class="trow t2"><span class="tlab">T2</span>1,500</div><div class="trow t3"><span class="tlab">T3</span>3,000</div><small>ROSES</small></div></div>
+
+        <div class="rule"><div class="ico magenta"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 4.5 6 5 9 0-3 5-4 5-9M7 21c0-5 4.5-6 5-9 0 3 5 4 5 9"/></svg></div><div class="body"><div class="title">Keep that streak alive (resub)</div><div class="desc">Every month standing with Thrall and Sylvanas adds a little more sweetness - base scales with <span class="t1">T1</span> / <span class="t2">T2</span> / <span class="t3">T3</span>, plus 75 per extra month.</div></div><div class="val">base + 75/mo<small>PER MONTH</small></div></div>
+
+        <div class="rule"><div class="ico cyan"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18v3.5H3zM12 9v11M12 9c-1.5-4-5.5-3-4.5 0M12 9c1.5-4 5.5-3 4.5 0"/></svg></div><div class="body"><div class="title">Gift subs</div><div class="desc">Share the spoils of Azeroth - per gifted sub: <span class="t1">T1</span> / <span class="t2">T2</span> / <span class="t3">T3</span>. The more you gift, the bigger the bouquet.</div></div><div class="val tiers"><div class="trow t1"><span class="tlab">T1</span>400</div><div class="trow t2"><span class="tlab">T2</span>1,000</div><div class="trow t3"><span class="tlab">T3</span>2,000</div><small>EACH</small></div></div>
+
+        <div class="rule highlight"><div class="ico purple"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></div><div class="body"><div class="title">Watch time streak <span class="chat-req">(CHAT REQUIRED)</span></div><div class="desc">Hang out with Sylvanas - every minute watched earns roses &#215; the days in a row you watch (day 1 = &#215;1, day 2 = &#215;2, day 3 = &#215;3 ...). Subs get a +0.5 bonus! <b style="color:#FF8AE8;">Important: you must send at least 1 chat message every 15 minutes while live to count as "watching." Silent lurking does NOT earn watch Roses.</b></div></div><div class="val">1 &#215; day streak<small>PER MIN / SUBS +0.5</small></div></div>
+
+        <div class="rule"><div class="ico magenta"><svg viewBox="0 0 24 24"><path d="M4 8.5h12.5v5.8a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16.5 10h1.8a3 3 0 0 1 0 6h-1.8M8 3c0 1.4 1 1.9 1 3.3M12 3c0 1.4 1 1.9 1 3.3M3 21h15"/></svg></div><div class="body"><div class="title">Ko-fi tip</div><div class="desc">Toss a coin into the Horde war chest - every dollar tipped through Ko-fi.</div></div><div class="val">250 per $1<small>ROSES</small></div></div>
+
+        <div class="rule"><div class="ico cyan"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.2 7.3 7.3 2.2-7.3 2.2L12 21.5l-2.2-7.3L2.5 12l7.3-2.2z"/></svg></div><div class="body"><div class="title">Cheer bits</div><div class="desc">Every bit beats the Horde war drums louder - and counts!</div></div><div class="val">1 per bit<small>ROSES</small></div></div>
+
+        <div class="rule"><div class="ico purple"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.2 4L17 12H5"/><circle cx="18.5" cy="19" r="1.5"/></svg></div><div class="body"><div class="title">Raid the stream</div><div class="desc">Bring the whole Horde with you - Lok'tar ogar! For the Horde!</div></div><div class="val">5 per viewer<small>ROSES</small></div></div>
+
+        <div class="rule"><div class="ico magenta"><svg viewBox="0 0 24 24"><path d="M12 13.5s-4-2.4-4-5.1A2.3 2.3 0 0 1 12 6.9a2.3 2.3 0 0 1 4 1.5c0 2.7-4 5.1-4 5.1z"/><path d="M3 15c1.5 4 5 6 9 6s7.5-2 9-6"/></svg></div><div class="body"><div class="title">Charity donation</div><div class="desc">Generosity in the name of Azeroth gets extra roses.</div></div><div class="val">150 per $1<small>ROSES</small></div></div>
+      </div>
+
+      <div class="earn-group">
+        <div class="group-label"><svg class="rose-ico sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg><span>Discord</span><svg class="rose-ico sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg></div>
+
+        <div class="rule"><div class="ico cyan"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M5 16h14"/></svg></div><div class="body"><div class="title">Join the Discord</div><div class="desc">Join the Royal Rose Garden Discord and say hi - one-time welcome rose. <a href="https://discord.gg/getEST" target="_blank" rel="noopener">discord.gg/getEST</a></div></div><div class="val">2,500<small>ONCE</small></div></div>
+
+        <div class="rule"><div class="ico purple"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div><div class="body"><div class="title">Discord text post</div><div class="desc">Chat with the garden in Discord - per text post.</div></div><div class="val">10<small>PER POST</small></div></div>
+
+        <div class="rule"><div class="ico magenta"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-4-4 3-3-2-6 5"/></svg></div><div class="body"><div class="title">Discord picture post</div><div class="desc">Share art, clips, or screenshots in Discord - per picture.</div></div><div class="val">50<small>PER PIC</small></div></div>
+
+        <div class="rule"><div class="ico cyan"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/></svg></div><div class="body"><div class="title">Discord voice chat</div><div class="desc">Hang out in voice with the Horde - per minute in voice chat (active in Discord chat within 15 min).</div></div><div class="val">5<small>PER MIN</small></div></div>
+
+        <div class="rule"><div class="ico magenta"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.2 7.3 7.3 2.2-7.3 2.2L12 21.5l-2.2-7.3L2.5 12l7.3-2.2z"/></svg></div><div class="body"><div class="title">Friday Guild Night</div><div class="desc">Every Friday night (6 PM-2 AM CT), all Discord activity Roses are doubled! <b>For the Horde!</b></div></div><div class="val">2x<small>ROSES</small></div></div>
+
+        <div class="rule"><div class="ico purple"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 3v4M17 5h4"/></svg></div><div class="body"><div class="title">Boost the Discord server</div><div class="desc">Nitro-boost the Royal Rose Garden server - 5,000 Roses per boost, plus 500 every month you keep it boosted!</div></div><div class="val">5,000<small>PER BOOST / +500 MONTHLY</small></div></div>
+
+        <div class="rule"><div class="ico cyan"><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 3v4M17 5h4"/></svg></div><div class="body"><div class="title">First Discord post of the day</div><div class="desc">Say hi to the garden - bonus for your first Discord post each day.</div></div><div class="val">+50<small>DAILY</small></div></div>
+
+        <div class="rule"><div class="ico purple"><svg viewBox="0 0 24 24"><path d="M12 2.5c2.8 2.9 4.2 5.4 4.2 8a4.2 4.2 0 0 1-8.4 0c0-1.4.5-2.7 1.5-4"/><path d="M12 21.5v-5"/></svg></div><div class="body"><div class="title">Discord daily streak</div><div class="desc">Be active in Discord on back-to-back days - +25 Roses per streak day, up to +250/day.</div></div><div class="val">+25/day<small>MAX 250</small></div></div>
+      </div>
+    </div>
+
+    <div class="comeback">Say <code>!rose</code> in chat anytime for your link &amp; check your rank here. <b>For watch-time Roses: chat at least once every 15 minutes while live</b> (lurking silently doesn't count). Points never expire - bloom to the top of the garden in the name of the Horde! <img class="horde-inline" src="horde-icon.png" alt=""> <b>For the Horde!</b> <img class="horde-inline" src="horde-icon.png" alt=""></div>
   </section>
 
-  <div class="footer">Built with <b>cyan, purple &amp; pink</b> for <b>@TamiRoseTalks</b> · <b>For the Horde!</b> · Thrall &amp; Sylvanas approve · every rose blooms for the Horde</div>
+  <section class="card lore-card">
+    <div class="section-head">
+      <h2 class="section-title"><svg class="rose-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg><span class="title-text">The Gospel of the Shaman Life</span><svg class="rose-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg></h2>
+    </div>
+    <p><span class="hl">In the beginning</span>, the elements were parched and the murlocs wandered without purpose. Then the ancestors sent Azeroth's greenest savior: <b>Thrall</b> - Son of Durotan, Warchief of the Horde and <span class="hl">Azerothian Jesus</span> - who taught the people to honor the elements, smash the unjust, and never skip second snack. And lo, the elements blessed the garden with a second coming: <b>TamiRoseTalks</b> - <span class="hl">Shaman of the Vibes</span>, Keeper of the Roses, and <span class="hl">co-Azerothian Jesus</span>. Two Jesuses, one Horde! Thus spake the ancestors: honor the elements, keep the streak alive, stop and smell the roses - and always, always, <span class="hl">For the Horde!</span> <img class="horde-inline" src="horde-icon.png" alt=""></p>
+  </section>
+
+  <div class="footer">Built with <b>cyan, purple &amp; pink</b> for <b>@TamiRoseTalks</b> &#10022; <b>For the Horde!</b> &#10022; Thrall &amp; Sylvanas approve &#10022; every rose blooms for the Horde</div>
 </main>
 
 <script>
@@ -459,7 +515,7 @@ const ACT = {
   discord_first: '<svg class="act-ico cyan" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 3v4M17 5h4"/></svg>',
   discord_streak: '<svg class="act-ico purple" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c2.8 2.9 4.2 5.4 4.2 8a4.2 4.2 0 0 1-8.4 0c0-1.4.5-2.7 1.5-4"/><path d="M12 21.5v-5"/></svg>'
 };
-const ACT_SEP = '<span class="sep"> · </span>';
+const ACT_SEP = '<span class="sep"> &#10022; </span>';
 const LABEL = { follow: 'follow', sub: 'subs', resub: 'resub', gift: 'gift subs', streak: 'watch streak', watch: 'watch time', tip: 'Ko-fi tip', cheer: 'bits', raid: 'raid', charity: 'charity', bonus: 'bonus', discord_join: 'discord join', discord_post: 'discord posts', discord_picture: 'discord pictures', discord_voice: 'discord voice', discord_boost: 'discord boost', discord_first: 'first post', discord_streak: 'discord streak' };
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -509,7 +565,7 @@ function renderLeaderboard(rows) {
 function renderRecent(rows) {
   const el = document.getElementById('recent');
   if (!rows || !rows.length) {
-    el.innerHTML = '<div class="empty">No roses planted yet — be the first rose of Azeroth!</div>';
+    el.innerHTML = '<div class="empty">No roses planted yet - be the first rose of Azeroth!</div>';
     return;
   }
   el.innerHTML = rows.slice(0, 12).map(function (r) {
@@ -532,21 +588,21 @@ async function refresh() {
     renderLeaderboard(d.leaderboard || []);
     renderRecent(d.recent || []);
     const up = document.getElementById('updated');
-    up.textContent = d.totalPlayers ? (d.totalPlayers + ' players · ' + fmt(d.totalPoints) + ' roses') : '';
+    up.textContent = d.totalPlayers ? (d.totalPlayers + ' players \u00B7 ' + fmt(d.totalPoints) + ' roses') : '';
   } catch (e) {}
 }
 async function checkUser() {
   const name = document.getElementById('who').value.trim();
   const out = document.getElementById('check-result');
   if (!name) { out.innerHTML = '<span class="muted">Type a Twitch name first!</span>'; return; }
-  out.textContent = 'Looking…';
+  out.textContent = 'Looking.';
   try {
     if (!lastData) await refresh();
     const needle = name.toLowerCase();
     const rows = (lastData && lastData.leaderboard) || [];
     const found = rows.find(function (r) { return String(r.login || '').toLowerCase() === needle || String(r.display || '').toLowerCase() === needle; });
     if (!found) {
-      out.innerHTML = '<span class="muted">No roses yet for "' + esc(name) + '" — say hi in chat, follow, or join the Horde to plant your first rose! For the Horde! <img class="horde-inline" src="horde-icon.png" alt=""></span>';
+      out.innerHTML = '<span class="muted">No roses yet for "' + esc(name) + '" - say hi in chat, follow, or join the Horde to plant your first rose! For the Horde! <img class="horde-inline" src="horde-icon.png" alt=""></span>';
       return;
     }
     const bd = found.breakdown ? Object.keys(found.breakdown).filter(function (k) { return found.breakdown[k] > 0; })
@@ -556,9 +612,10 @@ async function checkUser() {
       '<div>' + esc(found.display || found.login) + ' is <b>#' + found.rank + '</b> of ' + (lastData.totalPlayers || rows.length) + ' gardeners</div>' +
       (bd ? '<div class="muted">' + bd + '</div>' : '');
   } catch (e) {
-    out.innerHTML = '<span class="muted">Could not check right now — try again.</span>';
+    out.innerHTML = '<span class="muted">Could not check right now - try again.</span>';
   }
-}document.getElementById('check-btn').addEventListener('click', checkUser);
+}
+document.getElementById('check-btn').addEventListener('click', checkUser);
 document.getElementById('who').addEventListener('keydown', function (e) { if (e.key === 'Enter') checkUser(); });
 refresh();
 setInterval(refresh, 5000);
