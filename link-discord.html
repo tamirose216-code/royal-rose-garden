@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Link your Discord - Royal Rose Garden</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Raleway:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cyan: #66EAFF;
+    --purple: #9146FF;
+    --violet: #B388FF;
+    --pink: #FF4FD8;
+    --ink: #A6DCFF;
+    --dim: #B388FF;
+    --bg: #04050F;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { min-height: 100%; }
+  body {
+    min-height: 100vh;
+    padding: 34px 16px 60px;
+    color: var(--ink);
+    font-family: 'Raleway', sans-serif;
+    background:
+      radial-gradient(900px 600px at 12% -8%, rgba(145, 70, 255, 0.28), transparent 60%),
+      radial-gradient(800px 600px at 92% 10%, rgba(255, 79, 216, 0.16), transparent 60%),
+      radial-gradient(900px 700px at 50% 108%, rgba(0, 120, 255, 0.22), transparent 62%),
+      var(--bg);
+  }
+  .shell { max-width: 720px; margin: 0 auto; }
+  .back {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: #B388FF; text-decoration: none; font-size: 13px; font-weight: 800; letter-spacing: 0.4px;
+    margin-bottom: 20px;
+  }
+  .back:hover { color: var(--cyan); }
+  .hero { text-align: center; margin-bottom: 22px; }
+  .kicker {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 2.6px;
+    text-transform: uppercase; color: #C9A6FF; margin-bottom: 10px;
+  }
+  .hero-title { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 2.4vw, 22px); }
+  .hero-title h1 {
+    font-family: 'Montserrat', sans-serif; font-weight: 900; letter-spacing: 1.6px; line-height: 1.05;
+    font-size: clamp(28px, 6.4vw, 46px);
+    background: linear-gradient(90deg, #00E5FF 0%, #3F8BFF 24%, #9146FF 52%, #FF3BD4 80%, #FF8FF8 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 16px rgba(145, 70, 255, 0.55));
+  }
+  .hero-rose { width: clamp(26px, 4.4vw, 46px); height: clamp(26px, 4.4vw, 46px); flex: 0 0 auto; color: #FF5CDC; filter: drop-shadow(0 0 10px rgba(255, 79, 216, 0.75)); }
+  .tag { margin-top: 10px; color: #C9A6FF; font-size: 15px; line-height: 1.6; }
+  .tag b { color: var(--cyan); font-weight: 800; }
+
+  .card {
+    position: relative;
+    padding: 24px 22px 22px;
+    border-radius: 22px;
+    background: linear-gradient(140deg, rgba(0, 72, 200, 0.52) 0%, rgba(28, 24, 116, 0.64) 50%, rgba(122, 32, 164, 0.48) 100%);
+    border: 1.5px solid rgba(102, 234, 255, 0.55);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 28px rgba(145, 70, 255, 0.24), inset 0 1px 0 rgba(170, 240, 255, 0.24);
+  }
+  .card + .card { margin-top: 18px; }
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .step + .step { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(102, 234, 255, 0.2); }
+  .step-num {
+    width: 34px; height: 34px; flex: 0 0 auto; border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 16px; color: #061028;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    box-shadow: 0 0 14px rgba(102, 234, 255, 0.45);
+  }
+  .step-body { flex: 1 1 auto; min-width: 0; }
+  .step-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 14px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--pink); margin-bottom: 5px; }
+  .step-desc { font-size: 14px; line-height: 1.55; color: #C0CCFF; }
+  .step-desc b { color: var(--cyan); }
+  .step-desc code { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--cyan); background: rgba(6, 16, 40, 0.55); padding: 1px 6px; border-radius: 6px; font-size: 12.5px; }
+
+  .name-input {
+    width: 100%; margin-top: 10px;
+    padding: 12px 14px; border-radius: 12px;
+    border: 1.5px solid rgba(102, 234, 255, 0.45);
+    background: rgba(6, 14, 42, 0.72);
+    color: #EAFBFF; font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 15px;
+    outline: none;
+  }
+  .name-input::placeholder { color: #8C8CFF; }
+  .name-input:focus { border-color: var(--pink); box-shadow: 0 0 16px rgba(255, 47, 203, 0.4); }
+
+  .cmd-box {
+    margin-top: 12px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 10px 10px 14px;
+    border-radius: 12px;
+    background: rgba(4, 10, 32, 0.78);
+    border: 1.5px dashed rgba(102, 234, 255, 0.5);
+  }
+  .cmd-box code {
+    flex: 1 1 auto; min-width: 0;
+    font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 16px; color: var(--cyan);
+    overflow-wrap: anywhere;
+  }
+  .copy-btn {
+    flex: 0 0 auto;
+    border: 1.5px solid rgba(102, 234, 255, 0.65);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 12px; letter-spacing: 0.5px;
+    color: #061028; cursor: pointer;
+    background: linear-gradient(135deg, var(--cyan), #7FB6FF);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+  .copy-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .copy-btn:active { transform: scale(0.97); }
+  .copy-msg { margin-top: 8px; min-height: 18px; font-size: 12.5px; font-weight: 800; color: var(--cyan); }
+  .copy-msg.err { color: #FF8FF8; }
+
+  .open-discord-btn {
+    margin-top: 12px;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    width: 100%; padding: 15px 22px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 18px; letter-spacing: 0.5px; color: #fff;
+    background: linear-gradient(90deg, #5865F2 0%, #7C5CFF 45%, #FF4FD8 100%);
+    border: 2px solid rgba(102, 234, 255, 0.72);
+    box-shadow: 0 10px 26px rgba(88, 101, 242, 0.5), 0 0 26px rgba(255, 79, 216, 0.35);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .open-discord-btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
+  .open-discord-btn svg { width: 28px; height: 28px; fill: #fff; flex: 0 0 auto; }
+  .open-discord-btn small { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.6px; opacity: 0.92; margin-top: 2px; }
+  .open-discord-btn .lbl { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+
+  .perks { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+  .perk { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.45; color: #C9D4FF; }
+  .perk b { color: var(--cyan); font-weight: 800; }
+  .perk-rose { width: 15px; height: 15px; flex: 0 0 auto; margin-top: 2px; color: #FF8FF8; }
+
+  .note { margin-top: 16px; padding: 12px 14px; border-radius: 14px; background: rgba(8, 16, 52, 0.55); border: 1px solid rgba(102, 234, 255, 0.24); font-size: 12.5px; line-height: 1.6; color: var(--dim); text-align: center; }
+  .note b { color: var(--cyan); }
+  .footer { text-align: center; margin-top: 22px; color: #A88CFF; font-size: 12px; letter-spacing: 0.4px; line-height: 1.7; }
+  .footer b { color: var(--cyan); }
+
+  @media (max-width: 560px) {
+    body { padding: 24px 12px 46px; }
+    .card { padding: 18px 14px 16px; border-radius: 18px; }
+    .step { gap: 10px; }
+    .cmd-box { flex-direction: column; align-items: stretch; }
+    .copy-btn { width: 100%; }
+    .perks { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="rose" viewBox="0 0 24 24"><path fill="currentColor" d="m17.988 5.141l.002.001l-.435 3.04l-.106.55a5.65 5.65 0 0 1-3.406 3.883c-.451.176-.572.186-1.043.295v2.366c.83-.579 1.697-1.045 2.66-1.367c.376-.126.782-.245 1.183-.235c.417.011.81.195 1.027.565c.559.951-.544 1.872-1.188 2.389l-.821.598A9.2 9.2 0 0 1 13 18.461V21c-.047.822-.946 1.326-1.626.781c-.245-.197-.357-.473-.374-.781v-.761l-.224-.429c-.249-.457-.516-.849-.895-1.204a4.47 4.47 0 0 1-2.827-.2c-1.299-.547-3.026-2.624-2.169-4.107c.849-1.471 3.522-1.022 4.64-.173c.673.51 1.152 1.199 1.475 1.97V12.91c-.471-.109-.593-.119-1.043-.295c-1.923-.752-3.174-2.421-3.513-4.433l-.434-3.04a2.43 2.43 0 0 1 1.471-2.583c1.171-.501 2.512-.271 3.714-.038a6 6 0 0 1 1.618-.527c1.799-.308 4.889.132 5.195 2.391c.044.329.014.424-.02.756"/></symbol>
+</svg>
+
+<main class="shell">
+  <a class="back" href="index.html">&larr; Back to Royal Rose Garden</a>
+
+  <header class="hero">
+    <div class="kicker"><svg class="hero-rose" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg> Royal Rose Garden <svg class="hero-rose" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg></div>
+    <div class="hero-title">
+      <svg class="hero-rose" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg>
+      <h1>Link your Discord</h1>
+      <svg class="hero-rose" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg>
+    </div>
+    <p class="tag">Connect your Discord to your Twitch name so your Discord posts, pictures, screenshots, voice time &amp; boosts earn <b>Royal Roses</b>!</p>
+  </header>
+
+  <section class="card">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Type your Twitch name</div>
+        <div class="step-desc">This is the Twitch account you watch TamiRoseTalks with. Letters, numbers and underscores only.</div>
+        <input id="twitchName" class="name-input" type="text" maxlength="25" placeholder="Your Twitch name (e.g. Bloodshotnine)" autocomplete="off" autocapitalize="none" spellcheck="false">
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Copy your link command</div>
+        <div class="step-desc">This is the exact message the Royal Rose Garden bot needs. You'll paste it in Discord.</div>
+        <div class="cmd-box">
+          <code id="cmdText">!link YourTwitchName</code>
+          <button id="copyBtn" class="copy-btn" type="button">Copy command</button>
+        </div>
+        <div id="copyMsg" class="copy-msg" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Open Discord &amp; paste it</div>
+        <div class="step-desc">Join the Discord (or open it if you're already in), go to <code>#royal-rose-garden</code>, and paste your command. The bot replies with a confirmation and your <b>2,500 Roses</b> join bonus!</div>
+        <a class="open-discord-btn" href="https://discord.gg/getEST" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.04.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.029.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.029zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          <span class="lbl">Open Discord<small>discord.gg/getEST</small></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="perks">
+      <div class="perk"><svg class="perk-rose" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg><span><b>+2,500 Roses</b> just for linking your Discord (one-time join bonus).</span></div>
+      <div class="perk"><svg class="perk-rose" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg><span><b>Then earn more</b> from Discord posts, pictures, screenshots, voice chat, boosts &amp; streaks.</span></div>
+      <div class="perk"><svg class="perk-rose" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg><span><b>Get on the board</b> - your Discord Roses show on the Discord Roses leaderboard.</span></div>
+      <div class="perk"><svg class="perk-rose" viewBox="0 0 24 24" aria-hidden="true"><use href="#rose"></use></svg><span><b>One Discord per Twitch name</b> - link once and you're set.</span></div>
+    </div>
+  </section>
+
+  <div class="note">Already linked and want to see your points? <b>Check your Roses</b> on the <a href="index.html" style="color:#66EAFF;font-weight:800">Royal Rose Garden page</a>, or say <b>!rose10</b> in Discord.</div>
+
+  <div class="footer">Built with <b>cyan, purple &amp; pink</b> for <b>@TamiRoseTalks</b> &#10022; <b>For the Horde!</b></div>
+</main>
+
+<script>
+  (function () {
+    var input = document.getElementById('twitchName');
+    var cmdEl = document.getElementById('cmdText');
+    var copyBtn = document.getElementById('copyBtn');
+    var copyMsg = document.getElementById('copyMsg');
+    var NAME_RE = /^[A-Za-z0-9_]{2,25}$/;
+
+    function currentName() {
+      return String(input.value || '').trim().replace(/^@+/, '');
+    }
+    function updateCmd() {
+      var name = currentName();
+      cmdEl.textContent = '!link ' + (name || 'YourTwitchName');
+    }
+    function setMsg(text, isErr) {
+      copyMsg.textContent = text || '';
+      copyMsg.className = 'copy-msg' + (isErr ? ' err' : '');
+    }
+    function legacyCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    function doCopy() {
+      var name = currentName();
+      if (!NAME_RE.test(name)) {
+        setMsg('Enter your Twitch name first (2-25 letters, numbers or underscores).', true);
+        input.focus();
+        return;
+      }
+      var cmd = '!link ' + name;
+      cmdEl.textContent = cmd;
+      var done = function (ok) {
+        if (ok) setMsg('Copied! Now click "Open Discord" and paste it in #royal-rose-garden.', false);
+        else setMsg('Could not copy automatically - select the command above and copy it.', true);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).then(function () { done(true); }, function () { done(legacyCopy(cmd)); });
+      } else {
+        done(legacyCopy(cmd));
+      }
+    }
+    input.addEventListener('input', function () { updateCmd(); setMsg(''); });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doCopy(); } });
+    copyBtn.addEventListener('click', doCopy);
+    updateCmd();
+  })();
+</script>
+</body>
+</html>

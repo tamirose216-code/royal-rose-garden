@@ -328,6 +328,23 @@
   .val.tiers .trow { display: flex; justify-content: flex-end; align-items: baseline; gap: 6px; line-height: 1.3; }
   .val.tiers .trow .tlab { font-size: 9.5px; font-weight: 900; letter-spacing: 1px; }
 
+  /* ---------- Link Discord button ---------- */
+  .hero-cta { display: flex; justify-content: center; margin-top: 16px; }
+  .link-discord-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 24px; border-radius: 999px;
+    font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 15px; letter-spacing: 0.6px;
+    color: #fff !important; text-decoration: none; -webkit-text-fill-color: #fff;
+    background: linear-gradient(90deg, #5865F2 0%, #7C5CFF 42%, #FF4FD8 100%);
+    border: 2px solid rgba(102, 234, 255, 0.78);
+    box-shadow: 0 8px 24px rgba(88, 101, 242, 0.48), 0 0 24px rgba(255, 79, 216, 0.36);
+    transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  }
+  .link-discord-btn:hover { transform: translateY(-2px); filter: brightness(1.12); box-shadow: 0 10px 28px rgba(88, 101, 242, 0.58), 0 0 30px rgba(102, 234, 255, 0.45); }
+  .link-discord-btn svg { width: 24px; height: 24px; flex: 0 0 auto; fill: #fff; }
+  .link-discord-btn small { font-size: 10px; font-weight: 800; letter-spacing: 0.8px; opacity: 0.9; display: block; margin-top: 1px; }
+  .link-discord-btn .btn-label { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+
   /* ---------- lore + footer ---------- */
   .lore-card { max-width: 920px; margin: 22px auto 0; }
   .lore-card p { color: var(--dim); font-size: 15px; line-height: 1.8; letter-spacing: 0.2px; text-align: center; }
@@ -393,6 +410,12 @@
     </div>
     <p class="tag">The roses are counting every petal. <b>Sub, gift, streak, tip, cheer, raid</b> - everything makes the garden bloom.</p>
     <p class="lore"><img class="horde-inline" src="horde-icon.png" alt=""> By decree of the elements, <b>Thrall</b> (Azerothian Jesus) and the Banshee Queen <b>Sylvanas</b>, every rose in the garden strengthens the Horde of <b>Azeroth</b> - and the shaman life. <b>For the Horde!</b> <img class="horde-inline" src="horde-icon.png" alt=""></p>
+    <div class="hero-cta">
+      <a class="link-discord-btn" href="link-discord.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.04.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.029.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.029zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+        <span class="btn-label">Link your Discord<small>2,500 Roses join bonus</small></span>
+      </a>
+    </div>
   </header>
 
   <div class="main-grid">
